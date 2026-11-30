@@ -1,0 +1,78 @@
+{
+  "lesson": 12,
+  "title": "Week 2 review",
+  "minutes": 35,
+  "intro": "Every day or now, how often, where, when, some and any: all of week 2, and what we learnt before.",
+  "intro_uz": "Har kuni yoki hozir, qanchalik tez-tez, qayerda, qachon, some va any: 2-haftaning hamma mavzulari va oldingi mavzular.",
+  "message": "Lesson 12 · Week 2 review. Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    { "type": "circle", "title": "Week 2 grammar", "uz": "2-hafta grammatikasi: to’g’risini aylantiring",
+      "items": [
+        "Look! Aziz {plays|is playing} football.",
+        "My mother {cooks|is cooking} plov every Friday.",
+        "She {always is|is always} happy.",
+        "I {never drink|drink never} coffee.",
+        "The cat is {under|between} the bed.",
+        "The lesson starts {at|on} two o’clock.",
+        "My birthday is {in|on} July.",
+        "There isn’t {some|any} sugar."
+      ] },
+    { "type": "gaps", "title": "Write the verb", "uz": "Fe’lni to’g’ri shaklda yozing",
+      "items": [
+        "Bobur ___ (watch) TV every evening.",
+        "Right now we ___ (sit) in the classroom.",
+        "My sister ___ (not / like) fish.",
+        "___ your father ___ (work) on Saturdays?",
+        "Listen! Someone ___ (sing).",
+        "Madina usually ___ (go) to bed at ten.",
+        "They ___ (not / play) football now.",
+        "My grandmother ___ (have) breakfast at seven every day."
+      ] },
+    { "type": "match", "title": "Week 2 words", "uz": "2-hafta so’zlari: so’z va tarjimasi",
+      "items": [
+        ["sometimes", "ba’zan"],
+        ["busy", "band"],
+        ["between", "orasida"],
+        ["pharmacy", "dorixona"],
+        ["weekend", "dam olish kunlari"],
+        ["autumn", "kuz"],
+        ["flour", "un"],
+        ["cucumber", "bodring"]
+      ] },
+    { "type": "transform", "title": "Negatives and questions", "uz": "Inkor va so’roq gap",
+      "items": [
+        ["She gets up at six.", "-"],
+        ["There are some eggs in the fridge.", "-"],
+        ["They are playing chess now.", "?"],
+        ["He often goes to the gym.", "?"],
+        ["The keys are under the bed.", "?"]
+      ] },
+    { "type": "order", "title": "Put the words in order", "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "usually / I / get up / at seven",
+        "is / my phone / Where / ?",
+        "any / There / milk / isn’t",
+        "the lesson / What time / start / does / ?",
+        "is / late / She / never"
+      ] },
+    { "type": "translate", "title": "Uzbek → English", "uz": "Ingliz tiliga tarjima qiling",
+      "items": [
+        "Men odatda soat sakkizda nonushta qilaman.",
+        "Hozir akam kitob o’qiyapti.",
+        "Mushuk divan tagida.",
+        "Muzlatgichda pishloq bormi?"
+      ] },
+    { "type": "circle", "title": "What we learnt before", "uz": "Oldingi mavzular: to’g’risini aylantiring",
+      "items": [
+        "She {can|can to} play the piano.",
+        "There {is|are} three chairs in the room.",
+        "{That|Those} are my friends.",
+        "This is {Dilnoza|Dilnoza’s} bag.",
+        "This is Bobur. {His|Her} car is white.",
+        "We {have to|has to} wear a uniform."
+      ] },
+    { "type": "write", "title": "Write about your week", "uz": "Haftangiz haqida yozing",
+      "items": { "prompt": "Write 6 sentences about your week: what you do every day, how often, when (at, on, in) and where things are in your home.",
+                 "hint": "Example: I usually get up at seven. On Sunday I visit my grandmother. My bag is under the bed.", "lines": 6 } }
+  ]
+}
