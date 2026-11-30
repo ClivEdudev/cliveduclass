@@ -72,8 +72,10 @@ window.PLAN = {
         { n: 36, title: "Final review", focus: "the big game day: all units", ready: true } ] }
     ]
   },
-  /* One-off lessons that sit outside the weekly plan */
+  /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "I am reading! (present continuous)", focus: "Beginner · am / is / are + -ing · What are you doing? · Yes, I am.",
+      date: "2026-11-30", path: "beginner/presentcont/", key: "bpc1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Future simple", focus: "will + verb · won’t · Will you…? Yes, I will. · offers and promises · tomorrow, next week",
       date: "2026-11-30", path: "futuresimple/01/", key: "fs1", group: "Grammar", pri: 1, openNow: true },
     { title: "Countable and uncountable", focus: "an apple · some water · How many? How much? · a bottle of, a cup of, a piece of",

@@ -285,10 +285,12 @@ html.nv-light .r1 .rbt{animation:rib 70s linear infinite}
   if (isB) {
     BEG.all.filter(l => l.ready && (l.done || P.isForced(l.id) || P.isOpen(l.date, BEG.unlockHour)))
       .forEach(l => items.push({ n: l.n, beg: true, title: l.title, focus: l.focus, date: l.date, href: l.folder, key: l.id }));
+    (P.extras || []).filter(s => s.for === "b").forEach(s => { const d = P.parse(s.date); if (s.openNow || P.isForced(s.key) || P.isOpen(d, s.openHour))
+      items.push({ n: 0, group: s.group || "Extra", title: s.title, focus: s.focus, date: d, href: s.path, key: s.key, pri: s.pri || 0 }); });
   } else {
     const rev = P.revision, revDate = P.parse(rev.date);
     if (rev.openNow || P.isOpen(revDate)) items.push({ n: 0, group: "Revision", title: rev.title, focus: "sentences · to be · questions · commands · may · must · have to", date: revDate, href: rev.path, key: "rev" });
-    (P.extras || []).forEach(s => { const d = P.parse(s.date); if (s.openNow || P.isForced(s.key) || P.isOpen(d, s.openHour))
+    (P.extras || []).filter(s => s.for !== "b").forEach(s => { const d = P.parse(s.date); if (s.openNow || P.isForced(s.key) || P.isOpen(d, s.openHour))
       items.push({ n: 0, group: s.group || "Vocabulary", title: s.title, focus: s.focus, date: d, href: s.path, key: s.key, pri: s.pri || 0 }); });
     P.all.filter(l => l.ready && ((P.openNowLessons || []).includes(l.n) || P.isForced(l.n) || P.isOpen(l.date))).forEach(l => items.push({ n: l.n, title: l.title, focus: l.focus, date: l.date, href: l.folder, key: String(l.n) }));
   }

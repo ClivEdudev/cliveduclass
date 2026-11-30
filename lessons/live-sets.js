@@ -634,6 +634,30 @@ window.LIVE_SETS = [
     ["“yordam bermoq” in English:", "help", "sell", "fly", "open"]
   ] },
   /* ---------- Group B · Beginner (beginner/NN/) ---------- */
+  { id: "bpc1", group: "b", path: "beginner/presentcont/lesson.js", title: "I am reading! (present continuous)", topic: "Beginner · Extra lesson · am / is / are + -ing", qs: [
+    ["I ___ reading.", "am", "is", "are", "be"],
+    ["You ___ eating.", "are", "am", "is", "be"],
+    ["She ___ sleeping.", "is", "am", "are", "be"],
+    ["He ___ running.", "is", "am", "are", "be"],
+    ["Lola ___ cooking.", "is", "am", "are", "be"],
+    ["We ___ playing.", "are", "is", "am", "be"],
+    ["read → ?", "reading", "readding", "readeing", "read"],
+    ["eat → ?", "eating", "eatting", "eat", "eateing"],
+    ["write → ?", "writing", "writeing", "writting", "write"],
+    ["run → ?", "running", "runing", "runeing", "run"],
+    ["play → ?", "playing", "plaing", "playying", "play"],
+    ["I am ___ tea.", "drinking", "drink", "drinks", "drinkking"],
+    ["She is ___ plov.", "cooking", "cook", "cooks", "cookking"],
+    ["“Nima qilyapsiz?” in English:", "What are you doing?", "What is your name?", "How are you?", "How old are you?"],
+    ["Are you reading? (yes)", "Yes, I am.", "Yes, I’m.", "Yes, I is.", "Yes, I are."],
+    ["Are you sleeping? (no)", "No, I’m not.", "No, I amn’t.", "No, I not.", "No, I isn’t."],
+    ["Which is correct?", "I am eating.", "I eating.", "I am eat.", "I is eating."],
+    ["Which is correct?", "He is playing.", "He are playing.", "He playing.", "He is play."],
+    ["“o’qimoq” in English:", "read", "write", "run", "sleep"],
+    ["“uxlamoq” in English:", "sleep", "eat", "play", "cook"],
+    ["“yugurmoq” in English:", "run", "read", "drink", "write"],
+    ["“ichmoq” in English:", "drink", "eat", "cook", "play"]
+  ] },
   { id: "b2", lesson: 2, group: "b", path: "beginner/02/lesson.js", title: "The alphabet", topic: "Beginner · Lesson 2", qs: [
     ["Which letter comes after A?","B","C","D","E"],
     ["Which letter comes after K?","L","M","J","N"],
