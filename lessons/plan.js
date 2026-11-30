@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan */
   extras: [
+    { title: "Future simple", focus: "will + verb · won’t · Will you…? Yes, I will. · offers and promises · tomorrow, next week",
+      date: "2026-11-30", path: "futuresimple/01/", key: "fs1", group: "Grammar", pri: 1, openNow: true },
     { title: "Countable and uncountable", focus: "an apple · some water · How many? How much? · a bottle of, a cup of, a piece of",
       date: "2026-11-27", path: "countable/01/", key: "cu1", group: "Grammar", pri: 2, openNow: true },
     { title: "Present simple with verbs", focus: "I work, she works · don’t / doesn’t · Do you…? Does she…?",

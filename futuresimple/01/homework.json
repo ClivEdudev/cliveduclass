@@ -1,0 +1,78 @@
+{
+  "label": "Extra lesson",
+  "title": "Future simple",
+  "minutes": 35,
+  "intro": "I will help you! Today’s grammar and words, and what we learnt before.",
+  "intro_uz": "Men sizga yordam beraman! Bugungi grammatika, so’zlar va oldingi mavzular.",
+  "message": "Homework · Future simple. Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    { "type": "circle", "title": "Choose the right form", "uz": "To’g’risini aylantiring",
+      "items": [
+        "My brother {will be|will is} 20 next year.",
+        "I {won’t|don’t will} forget your birthday.",
+        "It will {snow|snows} in January.",
+        "Will Lola come? — No, she {won’t|doesn’t}.",
+        "We {will|are} visit our grandma on Sunday.",
+        "I think it {will be|will} cold tomorrow.",
+        "Will you help me? — Yes, I {will|’ll}.",
+        "They {won’t|will not to} come today."
+      ] },
+    { "type": "gaps", "title": "Write will / won’t + verb", "uz": "will yoki won’t va fe’lni yozing",
+      "items": [
+        "I ___ (help) you with your bags.",
+        "It ___ (not / rain) tomorrow. It will be sunny.",
+        "My sister ___ (finish) school next year.",
+        "___ you ___ (come) to my birthday party?",
+        "We ___ (not / be) late. We promise!",
+        "I think Madina ___ (be) a good doctor.",
+        "Bobur ___ (not / work) next Sunday.",
+        "Where ___ they ___ (live) next year?"
+      ] },
+    { "type": "match", "title": "New words", "uz": "Yangi so’zlar: so’z va tarjimasi",
+      "items": [
+        ["tomorrow", "ertaga"],
+        ["the day after tomorrow", "indinga"],
+        ["next year", "kelasi yil"],
+        ["soon", "tez orada"],
+        ["later", "keyinroq"],
+        ["travel", "sayohat qilmoq"],
+        ["save money", "pul yig’moq"],
+        ["promise", "va’da bermoq"]
+      ] },
+    { "type": "transform", "title": "Negatives and questions", "uz": "Inkor va so’roq gap",
+      "items": [
+        ["She will call you tonight.", "-"],
+        ["It will be hot tomorrow.", "?"],
+        ["They will move to Tashkent.", "?"],
+        ["I will buy a new phone.", "-"],
+        ["Aziz will pass the exam.", "?"]
+      ] },
+    { "type": "order", "title": "Put the words in order", "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "will / We / Bukhara / visit / in May",
+        "won’t / She / late / be",
+        "you / What / do / will / on Sunday / ?",
+        "help / I promise / will / you / I",
+        "will / rain / it / Tomorrow"
+      ] },
+    { "type": "translate", "title": "Uzbek → English", "uz": "Ingliz tiliga tarjima qiling",
+      "items": [
+        "Ertaga men buvimnikiga boraman.",
+        "Kelasi yil akam uylanadi.",
+        "Ertaga yomg’ir yog’maydi.",
+        "Menga yordam berasizmi?"
+      ] },
+    { "type": "circle", "title": "What we learnt before", "uz": "Oldingi mavzular: to’g’risini aylantiring",
+      "items": [
+        "Look! The bus {is coming|comes}.",
+        "She {usually goes|goes usually} to bed at ten.",
+        "My bag is {under|between} the chair.",
+        "There aren’t {any|some} eggs.",
+        "At eight o’clock yesterday I {was|were} watching TV.",
+        "My father {works|work} in a bank."
+      ] },
+    { "type": "write", "title": "Write about your future", "uz": "Kelajagingiz haqida yozing",
+      "items": { "prompt": "Write 6 sentences about your future: tomorrow, next week, next year and in 10 years. Use will and won’t.",
+                 "hint": "Example: Tomorrow I will get up at seven. Next year I won’t live in this flat. In 10 years I will be a doctor.", "lines": 6 } }
+  ]
+}
