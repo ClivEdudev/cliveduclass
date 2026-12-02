@@ -5,7 +5,8 @@
      sessions/<sha256(token)>  { uid, t }   (older sessions/<token> keys are moved on first use)
      cids/<number>     { uid }        c-ID number → Telegram id (each account gets exactly one)
      photos/<tgId>     the c-ID photo (webp/jpeg/png, re-encoded in the browser, max 160 KB)
-     apps/<tgId>/<app> { data, t }    progress from other Clive apps saved to the c-ID (clive, vaqt, sprachwerk, vault, clivedu)
+     apps/<tgId>/<app> { data, t }    progress from other Clive apps saved to the c-ID (clive, vaqt, sprachwerk, vault, clivedu, dream)
+     asks/<tgId>       { items: [ { id, text, lesson, t } ], replies: [ { t, text } ] }   questions sent from English for Dream
      grants/<code>     { uid, app, t } one-time code the hub hands to an app (2 minutes)
      rl/<key>          rate-limit counters
      logins/<code>     { t } → { t, token, uid } once the student pressed START in the bot
@@ -107,7 +108,8 @@ const ipOf = (req, context) => (context && context.ip) || req.headers.get("x-nf-
 const CLIENTS = {
   sprachwerk: { name: "Sprachwerk", origins: ["https://sprachwerkclive.netlify.app"] },
   vault: { name: "Vault Studio", origins: ["https://wondervaultyoutube.netlify.app"] },
-  clivedu: { name: "ClivEdu", origins: ["https://mellifluous-elf-d3aaf0.netlify.app"] }
+  clivedu: { name: "ClivEdu", origins: ["https://mellifluous-elf-d3aaf0.netlify.app"] },
+  dream: { name: "English for Dream", origins: ["https://englishfordream.netlify.app"] }
 };
 const devOrigins = () => env("CID_DEV_ORIGIN").split(",").map(x => x.trim()).filter(Boolean);
 const clientOrigins = app => (CLIENTS[app] ? CLIENTS[app].origins : []).concat(env("CID_DEV_ORIGIN") ? devOrigins() : []);
@@ -116,7 +118,7 @@ const allowed = o => !!o && (ORIGINS.some(r => r.test(o)) || Object.values(CLIEN
 const HUB = o => !!o && (ORIGINS.some(r => r.test(o)) || devOrigins().includes(o));
 const siteLabel = o => /clivesystems/.test(o || "") ? "c-ID · clivesystems.netlify.app" : "clivedu.me";
 const CFILE_MAX = 4 * 1024 * 1024, CFILE_QUOTA = 100 * 1024 * 1024;  /* c-ID files: 4 MB each (Netlify request limit), 100 MB per person */
-const PHOTO_MAX = 160 * 1024, APP_MAX = 300 * 1024, APPS = ["clive", "vaqt", "sprachwerk", "vault", "clivedu"];
+const PHOTO_MAX = 160 * 1024, APP_MAX = 300 * 1024, APPS = ["clive", "vaqt", "sprachwerk", "vault", "clivedu", "dream"];
 function imageType(buf) {
   const b = new Uint8Array(buf.slice(0, 12));
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
@@ -250,6 +252,7 @@ const teacherCommands = uid => tg("setMyCommands", { scope: { type: "chat", chat
   { command: "panel", description: "Teacher panel: everything in one place" },
   { command: "report", description: "Today's class report" },
   { command: "students", description: "Students and their progress" },
+  { command: "dream", description: "English for Dream: progress and questions" },
   { command: "daily", description: "Today's daily challenge" },
   { command: "quiz", description: "Send a quiz to the class" },
   { command: "cancel", description: "Cancel what I'm doing" }
@@ -317,6 +320,7 @@ async function onUpdate(up, req, context) {
     if (cmd === "/students") return panelStudents(chat, null, 0);
     if (cmd === "/quiz") return panelQuizTopics(chat, null, site);
     if (cmd === "/report") return sendReport(u.id, site);
+    if (cmd === "/dream") return panelDream(chat, null, "");
     if (!cmd.startsWith("/")) {
       const st = await getState();
       if (st) return teacherInput(m, st, site);
@@ -354,6 +358,56 @@ async function onUpdate(up, req, context) {
   if (cmd === "/site") return say(chat, "\u{1F4DA} ClivEdu Class", { reply_markup: kb("Open · Ochish", site + "/") });
   if (cmd === "/stop") { u.notify = false; await put("users/" + u.id, u); return say(chat, "\u{1F515} OK, no more messages from me. Send /start to turn them on again.\nXabarlar to‘xtatildi. Qayta yoqish: /start"); }
   return say(chat, "I am the ClivEdu Class bot \u{1F916}\n/quiz — quiz yourself · test ishlash\n/me — my points · ballarim\n/homework — homework · uy vazifasi\n/site — open the website\n/stop — pause messages\n\nWrite me a message and your teacher gets it. · Yozing — o‘qituvchingiz oladi.", { reply_markup: kb("\u{1F4DA} Open ClivEdu", site + "/") });
+}
+
+/* ---------- English for Dream (englishfordream.netlify.app) ----------
+   The site saves { state, report } to apps/<tgId>/dream. report is worked out on her device:
+   { name, total, done: [[id, title]], chapters: [[n, title, done, of]], exams: [{ d, pct, band, n }], weak: [title], streak, last, exam, at } */
+const dreamAgo = t => { if (!t) return "never"; const m = Math.round((Date.now() - t) / 60e3); return m < 2 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
+async function dreamNews(u, prevData, data) {
+  const t = await get("meta/teacher"); if (!t || String(t.uid) === String(u.id)) return;
+  const r = (data && data.report) || {}, pr = (prevData && prevData.report) || null, name = esc(u.name || u.first || "Student");
+  const total = +r.total || 0, done = Array.isArray(r.done) ? r.done : [];
+  const tail = `\n\u{1F4CA} <b>${done.length}/${total}</b> lessons · exam in ${esc(r.exam || "?")}`;
+  const kb2 = { reply_markup: { inline_keyboard: [[btn("\u{1F4DA} Full progress", "p:dream:" + u.id), btn("↩️ Message", "p:dm:" + u.id)]] } };
+  if (!pr) return say(t.uid, `\u{1F517} <b>${name}</b> connected English for Dream to her c-ID.${tail}`, kb2);
+  const had = new Set((pr.done || []).map(x => x[0]));
+  const fresh = done.filter(x => !had.has(x[0]));
+  const exams = Array.isArray(r.exams) ? r.exams : [], newEx = exams.slice((pr.exams || []).length);
+  const lines = [];
+  if (fresh.length) lines.push(`✅ Finished: ${fresh.slice(0, 8).map(x => esc(x[1])).join(", ")}${fresh.length > 8 ? ` +${fresh.length - 8} more` : ""}`);
+  newEx.slice(-3).forEach(e => lines.push(`\u{1F4DD} Mock exam: <b>${+e.pct}%</b> · ${esc(e.band)} (${+e.n} questions)`));
+  if (!lines.length) return;
+  return say(t.uid, `\u{1F4D6} <b>${name}</b> · English for Dream\n${lines.join("\n")}${tail}`, kb2);
+}
+async function panelDream(chat, msgId, uid) {
+  if (!uid) {
+    const { blobs } = await db().list({ prefix: "apps/" });
+    const rows = [];
+    for (const b of blobs.filter(x => x.key.endsWith("/dream"))) {
+      const id = b.key.split("/")[1], x = await get(b.key), u = await get("users/" + id); if (!x || !u) continue;
+      const r = (x.data && x.data.report) || {};
+      rows.push({ id, name: u.name || u.first, n: (r.done || []).length, total: r.total || 0, t: x.t });
+    }
+    if (!rows.length) return screen(chat, msgId, "\u{1F4D6} <b>English for Dream</b>\nNobody has signed in with c-ID yet.\nenglishfordream.netlify.app", [[btn("\u{1F39B} Panel", "p:home")]]);
+    rows.sort((a, b) => b.t - a.t);
+    return screen(chat, msgId, "\u{1F4D6} <b>English for Dream</b>\n\n" + rows.map(r => `• <b>${esc(r.name)}</b>: ${r.n}/${r.total} lessons · synced ${dreamAgo(r.t)}`).join("\n"),
+      rows.slice(0, 10).map(r => [btn(`\u{1F4DA} ${r.name}`.slice(0, 40), "p:dream:" + r.id)]).concat([[btn("\u{1F39B} Panel", "p:home")]]));
+  }
+  const x = await get("apps/" + uid + "/dream"), u = await get("users/" + uid);
+  if (!x || !u) return screen(chat, msgId, "No English for Dream progress for this person yet.", [[btn("← English for Dream", "p:dream"), btn("\u{1F39B} Panel", "p:home")]]);
+  const r = (x.data && x.data.report) || {}, box = (await get("asks/" + uid)) || { items: [] };
+  const ch = (r.chapters || []).map(c => `${c[2] === c[3] ? "✅" : c[2] ? "◐" : "○"} ${esc(c[0])}. ${esc(c[1])} ${c[2]}/${c[3]}`).join("\n");
+  const ex = (r.exams || []).slice(-5).map(e => `${esc(e.d)}: <b>${+e.pct}%</b> ${esc(e.band)}`).join(" · ") || "none yet";
+  const qs = box.items.slice(-3).map(q => `• ${esc(day(q.t))}: ${esc(q.text.slice(0, 120))}`).join("\n");
+  const text = `\u{1F4D6} <b>${esc(u.name || u.first)}</b> · English for Dream\n` +
+    `Synced ${dreamAgo(x.t)}${r.at ? ` (her device: ${dreamAgo(r.at)})` : ""}\n\n` +
+    `\u{1F4CA} Lessons: <b>${(r.done || []).length}/${r.total || 0}</b> · \u{1F525} streak ${+r.streak || 0} · exam in ${esc(r.exam || "?")}\n` +
+    (r.last ? `\u{1F4CD} Now reading: ${esc(r.last)}\n` : "") +
+    `\u{1F4DD} Mock exams: ${ex}\n` +
+    ((r.weak || []).length ? `\u{1F3AF} Needs work (&lt;75%): ${r.weak.slice(0, 8).map(esc).join(", ")}\n` : "") +
+    `\n${ch}` + (qs ? `\n\n❓ <b>Latest questions</b>\n${qs}` : "");
+  return screen(chat, msgId, text.slice(0, 4000), [[btn("↩️ Message her", "p:dm:" + uid), btn("\u{1F504} Refresh", "p:dream:" + uid)], [btn("← English for Dream", "p:dream"), btn("\u{1F39B} Panel", "p:home")]]);
 }
 
 /* ---------- teacher ---------- */
@@ -590,6 +644,7 @@ async function panelHome(chat, msgId) {
     [btn("❓ Class quiz", "p:qz"), btn("\u{1F4C8} Quiz results", "p:qr")],
     [btn("\u{1F3AE} Live game", "p:live"), btn("\u{1F4C5} Lessons", "p:les")],
     [btn("\u{1F4C4} Today’s homework PDF", "p:ahw"), btn("\u{1F4DA} Homework list", "p:hwl")],
+    [btn("\u{1F4D6} English for Dream", "p:dream")],
     [ubtn("\u{1F310} Website", PUBLIC() + "/")]
   ]);
 }
@@ -687,6 +742,7 @@ async function onCallback(cq, req, context) {
   if (a === "rep") { await ack(); return sendReport(chat, site); }
   if (a === "stu") { await ack(); return panelStudents(chat, msgId, +b || 0); }
   if (a === "s") { await ack(); return panelStudent(chat, msgId, b); }
+  if (a === "dream") { await ack(); return panelDream(chat, msgId, b); }
   if (a === "g") {
     const u = await get("users/" + b); if (u) { u.group = c === "n" ? "" : c; await put("users/" + b, u); }
     await ack(u ? "Saved" : "Not found"); return panelStudent(chat, msgId, b);
@@ -808,6 +864,7 @@ async function teacherInput(m, st, site) {
   if (st.mode === "dm") {
     const r = await tg("copyMessage", { chat_id: st.uid, from_chat_id: chat, message_id: m.message_id });
     if (r && r.ok) await tg("sendMessage", { chat_id: st.uid, text: "✉️ From your teacher · O‘qituvchingizdan", reply_to_message_id: r.result.message_id });
+    if (r && r.ok && text) { const box = await get("asks/" + st.uid); if (box) { box.replies = (box.replies || []).concat([{ t: Date.now(), text: text.slice(0, 3000) }]).slice(-100); await put("asks/" + st.uid, box); } }
     await setState(null);
     return say(chat, r && r.ok ? `✓ Sent to <b>${esc(st.name)}</b>.` : `✗ Not delivered (${esc((r && r.description) || "error")}). They may have blocked the bot.`, { reply_markup: { inline_keyboard: [[btn("← " + st.name, "p:s:" + st.uid), btn("\u{1F39B} Panel", "p:home")]] } });
   }
@@ -957,7 +1014,8 @@ async function handle(req, context) {
     /* app tokens (Sprachwerk, Vault Studio, …) may only read the card and their own data */
     if (me.app) {
       const own = path === "/cid/app" && url.searchParams.get("app") === me.app;
-      if (!(own || (path === "/cid" && method === "GET") || path === "/logout")) return json({ error: "Not allowed for this app." }, 403);
+      const ask = path === "/cid/ask" && me.app === "dream";
+      if (!(own || ask || (path === "/cid" && method === "GET") || path === "/logout")) return json({ error: "Not allowed for this app." }, 403);
     }
     const touch = async () => { if (Date.now() - (me.user.lastSeen || 0) > 60e3) { me.user.lastSeen = Date.now(); await put("users/" + me.uid, me.user); } };
 
@@ -1061,6 +1119,26 @@ async function handle(req, context) {
         return json({ user: pub(me.user, await isTeacher(me.uid)) });
       }
     }
+    /* English for Dream: questions for the teacher. Each has the device's own id, so a retry on a bad connection never sends it twice. */
+    if (path === "/cid/ask") {
+      const k = "asks/" + me.uid, box = (await get(k)) || { items: [], replies: [] };
+      if (method === "GET") return json({ items: box.items.slice(-50), replies: (box.replies || []).slice(-50) });
+      if (method === "POST") {
+        const b = await body(), id = String(b.id || ""), text = String(b.text || "").trim().slice(0, 2000), lesson = String(b.lesson || "").slice(0, 80);
+        if (!/^[a-z0-9]{8,24}$/.test(id) || !text) return json({ error: "Bad question" }, 400);
+        if (box.items.some(x => x.id === id)) return json({ ok: true, dup: true });
+        if (await limited("ask:" + me.uid, 40, 3600)) return json({ error: "Too many questions for now. Try again later." }, 429);
+        const t = await get("meta/teacher");
+        if (!t) return json({ error: "No teacher yet." }, 503);
+        const u = me.user, whoTxt = `${esc(u.name || u.first)}${u.username ? " @" + esc(u.username) : ""}`;
+        const r = await say(t.uid, `❓ <b>Question from ${whoTxt}</b> · English for Dream${lesson ? `\n\u{1F4D6} ${esc(lesson)}` : ""}\n\n${esc(text)}`,
+          { reply_markup: { inline_keyboard: [[btn("↩️ Reply", "p:dm:" + u.id), btn("\u{1F4DA} Her progress", "p:dream:" + u.id)]] } });
+        if (!r || !r.ok) return json({ error: "Telegram did not take it. Try again." }, 502);
+        box.items.push({ id, text, lesson, t: Date.now() }); box.items = box.items.slice(-200);
+        await put(k, box);
+        return json({ ok: true });
+      }
+    }
     if (path === "/cid/app") {
       const app = url.searchParams.get("app") || "";
       if (!APPS.includes(app)) return json({ error: "Unknown app" }, 400);
@@ -1074,7 +1152,9 @@ async function handle(req, context) {
         /* a device that saves on top of an older copy gets the newer one back to merge first, so two devices never overwrite each other */
         const base = url.searchParams.get("base");
         if (base != null) { const cur = await get("apps/" + me.uid + "/" + app); if (cur && String(cur.t) !== base) return json({ conflict: true, data: cur.data, t: cur.t }, 409); }
+        const prev = app === "dream" ? await get("apps/" + me.uid + "/" + app) : null;
         const t = Date.now(); await put("apps/" + me.uid + "/" + app, { data: b.data, t });
+        if (app === "dream") await dreamNews(me.user, prev && prev.data, b.data).catch(() => {});
         return json({ ok: true, t });
       }
     }
