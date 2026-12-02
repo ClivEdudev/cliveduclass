@@ -181,3 +181,15 @@
   /* catch up as soon as the page opens */
   if (token) setTimeout(() => sync(true), 600);
 })();
+
+/* Clivo: the Clive messenger's chat head, to talk about a lesson, share a screenshot or ask for help.
+   Not on the live game and teacher screens, where it would cover the class. */
+(() => {
+  if (/\/(live|teacher)\//.test(location.pathname) || window.top !== window.self) return;
+  const me = document.currentScript; if (!me) return;
+  const s = document.createElement("script");
+  s.src = new URL("clivolink.js", me.src).href + "?v=" + (window.CLV_V || "1");
+  s.setAttribute("data-app", "class"); s.setAttribute("data-name", "ClivEdu Class");
+  s.setAttribute("data-clivo", "https://clivesystems.netlify.app/clivo/");
+  s.async = true; document.head.appendChild(s);
+})();
