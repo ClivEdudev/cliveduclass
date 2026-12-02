@@ -4,6 +4,8 @@
      progress/<tgId>   points, picks, awarded, settings, mistakes, games, days (points per day)
      sessions/<sha256(token)>  { uid, t }   (older sessions/<token> keys are moved on first use)
      cids/<number>     { uid }        c-ID number → Telegram id (each account gets exactly one)
+     users/<tgId>.pw   { salt, hash, it, t }  optional c-ID password (PBKDF2-SHA256), set only from a Telegram sign-in;
+                       lets the owner sign in with c-ID number + password. sessions made that way carry via:"pw".
      photos/<tgId>     the c-ID photo (webp/jpeg/png, re-encoded in the browser, max 160 KB)
      apps/<tgId>/<app> { data, t }    progress from other Clive apps saved to the c-ID (clive, vaqt, sprachwerk, vault, clivedu, dream)
      asks/<tgId>       { items: [ { id, text, lesson, t } ], replies: [ { t, text } ] }   questions sent from English for Dream
@@ -21,7 +23,7 @@
      polls/<pollId>    { uid, qz, i } so an answer can be matched to its quiz
    The bot token lives only in the TELEGRAM_BOT_TOKEN environment variable. */
 import { getStore } from "@netlify/blobs";
-import { createHmac, createHash, randomBytes } from "node:crypto";
+import { createHmac, createHash, randomBytes, pbkdf2 as pbkdf2cb, timingSafeEqual } from "node:crypto";
 
 const env = k => (globalThis.Netlify && Netlify.env.get(k)) || (globalThis.process && process.env[k]) || "";
 const TOKEN = () => env("TELEGRAM_BOT_TOKEN");
@@ -53,7 +55,7 @@ const day = (t = Date.now()) => new Date(t + 5 * 3600e3).toISOString().slice(0, 
 const get = async k => { try { return await db().get(k, { type: "json" }); } catch (e) { return null; } };
 const put = (k, v) => db().setJSON(k, v);
 const del = k => db().delete(k).catch(() => {});
-const SESSION_DAYS = 180, LOGIN_MIN = 10;
+const SESSION_DAYS = 180, LOGIN_MIN = 10, PW_SESSION_DAYS = 30;
 const sha = s => createHash("sha256").update(String(s)).digest("hex");
 const skey = tok => "sessions/" + sha("clv-session:" + tok);
 
@@ -89,6 +91,30 @@ export async function backfillCids() {
   for (const b of gr.blobs) { const x = await get(b.key); if (!x || Date.now() - (x.t || 0) > 120e3) { await del(b.key); gone++; } }
   return { users: blobs.length, made, gone };
 }
+/* ---------- c-ID password ---------- */
+const PW_IT = 210000;
+const pbkdf2 = (pw, salt, it) => new Promise((ok, no) => pbkdf2cb(String(pw).normalize("NFC"), salt, it, 32, "sha256", (e, k) => e ? no(e) : ok(k)));
+async function makePw(pw) { const salt = rid(16); return { salt, hash: (await pbkdf2(pw, salt, PW_IT)).toString("hex"), it: PW_IT, t: Date.now() }; }
+async function checkPw(rec, pw) {
+  if (!rec || !rec.salt || !rec.hash) { await pbkdf2(String(pw), "x", PW_IT); return false; }       /* same time either way */
+  const k = await pbkdf2(pw, rec.salt, rec.it || PW_IT), h = Buffer.from(rec.hash, "hex");
+  return k.length === h.length && timingSafeEqual(k, h);
+}
+function pwProblem(pw, cid) {
+  pw = String(pw || "");
+  if (pw.length < 8) return "Use at least 8 characters. · Kamida 8 ta belgi.";
+  if (pw.length > 72) return "Use at most 72 characters.";
+  if (!/[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ]/.test(pw) || !/\d/.test(pw)) return "Use letters and numbers together. · Harf va raqamni birga ishlating.";
+  const digits = pw.replace(/\D/g, "");
+  if (cid && digits.length >= 4 && cid.includes(digits)) return "Don’t use your c-ID number in the password.";
+  if (/^(.)\1+$/.test(pw) || /^(password|parol|qwerty|12345678|qwerty123|password1)/i.test(pw)) return "That password is too easy to guess.";
+  return "";
+}
+async function dropPwSessions(uid, keepTok) {
+  const { blobs } = await db().list({ prefix: "sessions/" });
+  for (const b of blobs) { if (keepTok && b.key === skey(keepTok)) continue; const s = await get(b.key); if (s && String(s.uid) === String(uid) && s.via === "pw") await del(b.key); }
+}
+
 /* clean display names: no control or direction-changing characters (they can disguise a name) */
 const cleanName = s => String(s || "").normalize("NFC").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
 
@@ -204,10 +230,11 @@ async function who(req) {
     s = await get("sessions/" + tok);
     if (s) { await put(skey(tok), s); await del("sessions/" + tok); }
   }
-  if (!s || Date.now() - s.t > SESSION_DAYS * 864e5) { if (s) await del(skey(tok)); return null; }
+  if (!s || Date.now() - s.t > (s.via === "pw" ? PW_SESSION_DAYS : SESSION_DAYS) * 864e5) { if (s) await del(skey(tok)); return null; }
   const user = await get("users/" + s.uid);
   if (!user) return null;
-  return { tok, uid: String(s.uid), user, app: s.app || "" };
+  if (s.via === "pw" && (!user.pw || (s.pwt && user.pw.t !== s.pwt))) { await del(skey(tok)); return null; }   /* password changed or removed */
+  return { tok, uid: String(s.uid), user, app: s.app || "", via: s.via || "tg" };
 }
 async function isTeacher(uid) { const t = await get("meta/teacher"); return !!t && String(t.uid) === String(uid); }
 const AV = /^[gbn]\d\d$/;
@@ -997,6 +1024,37 @@ async function handle(req, context) {
       return json({ state: "done", token: L.token, user: pub(u, await isTeacher(L.uid)) });
     }
 
+    /* sign in with c-ID number + password (for people who already have a c-ID and set a password) */
+    if (path === "/login/password" && method === "POST") {
+      if (origin && !HUB(origin)) return json({ error: "Sign in with c-ID on clivesystems." }, 403);
+      const ip = ipOf(req, context);
+      if (await limited("pwip:" + ip, 12, 900)) return json({ error: "Too many tries. Wait 15 minutes. · Juda ko‘p urinish, 15 daqiqa kuting." }, 429);
+      const b = await body(), n = String(b.cid || "").replace(/\D/g, ""), pw = String(b.password || "");
+      const WRONG = "Wrong c-ID number or password. · c-ID raqami yoki parol noto‘g‘ri.";
+      if (!cidOk(n) || !pw || pw.length > 200) return json({ error: WRONG }, 400);
+      if (await limited("pwcid:" + n, 5, 900)) {
+        const r0 = await get("cids/" + n);
+        const a0 = r0 && !r0.retired ? await get("pwalert/" + n) : null;
+        if (r0 && !r0.retired && (!a0 || Date.now() - a0.t > 3600e3)) {
+          await put("pwalert/" + n, { t: Date.now() });
+          say(r0.uid, "⚠️ <b>Someone is guessing your c-ID password.</b>\nPassword sign-in for your c-ID is paused for 15 minutes. If this isn’t you, change your password on your c-ID card.\n\nKimdir c-ID parolingizni topishga urinmoqda. Parol bilan kirish 15 daqiqaga to‘xtatildi.").catch(() => {});
+        }
+        return json({ error: "Too many wrong tries for this c-ID. Wait 15 minutes. · Bu c-ID uchun juda ko‘p xato urinish, 15 daqiqa kuting." }, 429);
+      }
+      const rec = await get("cids/" + n);
+      if (rec && rec.retired) { await checkPw(null, pw); return json({ error: rec.deleted ? WRONG : "This c-ID number was replaced by a new one. Use your newest number. · Bu raqam yangisiga almashtirilgan." }, 400); }
+      const u = rec ? await get("users/" + rec.uid) : null;
+      if (!u || u.cid !== n) { await checkPw(null, pw); return json({ error: WRONG }, 400); }
+      if (!u.pw) { await checkPw(null, pw); return json({ error: "This c-ID has no password yet. Sign in with Telegram once and set one on your card. · Bu c-ID’da hali parol yo‘q.", nopw: true }, 400); }
+      if (!(await checkPw(u.pw, pw))) return json({ error: WRONG }, 400);
+      await del("pwalert/" + n);
+      const token = rid(24);
+      await put(skey(token), { uid: u.id, t: Date.now(), via: "pw", pwt: u.pw.t });
+      const where = siteLabel(origin), when = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+      say(u.id, `🔐 <b>New sign-in to your c-ID with your password</b>\n${esc(where || "clivesystems")} · ${when} (Tashkent)\n\nIf this wasn’t you: open your c-ID card, tap <b>Sign out on every device</b> and change your password.\n\nParol bilan c-ID’ingizga kirildi. Bu siz bo‘lmasangiz, barcha qurilmalardan chiqing va parolni almashtiring.`).catch(() => {});
+      return json({ token, user: pub(u, await isTeacher(u.id)) });
+    }
+
     /* an app swaps the one-time code from the hub for its own token */
     if (path === "/cid/exchange" && method === "POST") {
       const b = await body(), app = String(b.app || ""), code = String(b.code || "");
@@ -1071,10 +1129,39 @@ async function handle(req, context) {
       const p = await get("progress/" + me.uid), apps = {};
       for (const a of APPS) { const x = await get("apps/" + me.uid + "/" + a); if (x) apps[a] = { t: x.t }; }
       Object.keys(me.user.apps || {}).forEach(a => { apps[a] = Object.assign({ linked: me.user.apps[a] }, apps[a] || {}); });
-      return json({ user: pub(me.user, await isTeacher(me.uid)), cidAt: me.user.cidAt || 0, joined: me.user.joined || 0, summary: me.app ? undefined : summary(me.user, p), apps });
+      return json({ user: pub(me.user, await isTeacher(me.uid)), cidAt: me.user.cidAt || 0, joined: me.user.joined || 0, summary: me.app ? undefined : summary(me.user, p), apps, hasPw: me.app ? undefined : !!me.user.pw, via: me.app ? undefined : me.via });
     }
     /* delete my c-ID: the number is retired, the photo and every app's saved data are deleted and every
        device is signed out. Signing in again later opens a brand-new c-ID with a new number. */
+    /* set or change the c-ID password. First time: only from a Telegram sign-in. Changing it from a
+       password sign-in needs the current password. Every other password sign-in is ended. */
+    if (path === "/cid/password" && method === "POST") {
+      if (!HUB(origin)) return json({ error: "Not allowed." }, 403);
+      if (await limited("pwset:" + me.uid, 10, 3600)) return json({ error: "Too many tries. Wait an hour." }, 429);
+      const b = await body(), pw = String(b.password || "");
+      if (!me.user.cid) return json({ error: "Get a c-ID first." }, 400);
+      if (me.via === "pw") {
+        if (!me.user.pw) return json({ error: "Sign in with Telegram to set a password." }, 403);
+        if (!(await checkPw(me.user.pw, String(b.current || "")))) return json({ error: "Your current password is wrong. · Hozirgi parol noto‘g‘ri." }, 400);
+      }
+      const bad = pwProblem(pw, me.user.cid);
+      if (bad) return json({ error: bad }, 400);
+      const had = !!me.user.pw;
+      me.user.pw = await makePw(pw);
+      await put("users/" + me.uid, me.user);
+      if (me.via === "pw") await put(skey(me.tok), { uid: me.uid, t: Date.now(), via: "pw", pwt: me.user.pw.t });
+      await dropPwSessions(me.uid, me.tok);
+      say(me.uid, had ? "🔑 Your c-ID password was changed. Other password sign-ins were signed out.\n\nc-ID parolingiz almashtirildi." : "🔑 Your c-ID now has a password. You can sign in on clivesystems with your c-ID number and this password.\n\nEndi c-ID raqami va parol bilan kira olasiz.").catch(() => {});
+      return json({ ok: true, hasPw: true });
+    }
+    if (path === "/cid/password/remove" && method === "POST") {
+      if (!HUB(origin)) return json({ error: "Not allowed." }, 403);
+      if (me.via === "pw") return json({ error: "Sign in with Telegram to remove the password." }, 403);
+      delete me.user.pw; await put("users/" + me.uid, me.user);
+      await dropPwSessions(me.uid);
+      return json({ ok: true, hasPw: false });
+    }
+    if ((path === "/cid/delete" || path === "/cid/renumber" || path.startsWith("/teacher")) && me.via === "pw") return json({ error: "For safety, sign in with Telegram to do this. · Xavfsizlik uchun Telegram orqali kiring." }, 403);
     if (path === "/cid/delete" && method === "POST") {
       if (!HUB(origin)) return json({ error: "Not allowed." }, 403);
       const b = await body(), old = me.user.cid || "";
@@ -1084,7 +1171,7 @@ async function handle(req, context) {
       for (const a of APPS) await del("apps/" + me.uid + "/" + a);
       { const { blobs: fb } = await db().list({ prefix: "cidfiles/" + me.uid + "/" }); for (const x of fb) await del(x.key); await del("cidfilesidx/" + me.uid); }
       if (b.classToo === true) await del("progress/" + me.uid);
-      ["cid", "cidAt", "photo", "avatar", "apps", "nameSet"].forEach(k => { delete me.user[k]; });
+      ["cid", "cidAt", "photo", "avatar", "apps", "nameSet", "pw"].forEach(k => { delete me.user[k]; });
       me.user.cidOld = (me.user.cidOld || []).concat([old]).slice(-10);
       me.user.cidDeleted = Date.now();
       if (me.user.first || me.user.last) me.user.name = cleanName([me.user.first, me.user.last].filter(Boolean).join(" ")) || me.user.name;
