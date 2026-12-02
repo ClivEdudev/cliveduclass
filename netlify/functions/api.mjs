@@ -363,10 +363,12 @@ async function onUpdate(up, req, context) {
 /* ---------- English for Dream (englishfordream.netlify.app) ----------
    The site saves { state, report } to apps/<tgId>/dream. report is worked out on her device:
    { name, total, done: [[id, title]], chapters: [[n, title, done, of]], exams: [{ d, pct, band, n }], weak: [title], streak, last, exam, at } */
+/* the name she wrote on the site's bookplate, with her Telegram name if it's different */
+const dreamName = (u, r) => { const tgName = u.name || u.first || "Student", site = String((r && r.name) || "").trim().slice(0, 40); return site && site !== tgName ? `${site} (${tgName})` : tgName; };
 const dreamAgo = t => { if (!t) return "never"; const m = Math.round((Date.now() - t) / 60e3); return m < 2 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 async function dreamNews(u, prevData, data) {
   const t = await get("meta/teacher"); if (!t || String(t.uid) === String(u.id)) return;
-  const r = (data && data.report) || {}, pr = (prevData && prevData.report) || null, name = esc(u.name || u.first || "Student");
+  const r = (data && data.report) || {}, pr = (prevData && prevData.report) || null, name = esc(dreamName(u, r));
   const total = +r.total || 0, done = Array.isArray(r.done) ? r.done : [];
   const tail = `\n\u{1F4CA} <b>${done.length}/${total}</b> lessons · exam in ${esc(r.exam || "?")}`;
   const kb2 = { reply_markup: { inline_keyboard: [[btn("\u{1F4DA} Full progress", "p:dream:" + u.id), btn("↩️ Message", "p:dm:" + u.id)]] } };
@@ -387,7 +389,7 @@ async function panelDream(chat, msgId, uid) {
     for (const b of blobs.filter(x => x.key.endsWith("/dream"))) {
       const id = b.key.split("/")[1], x = await get(b.key), u = await get("users/" + id); if (!x || !u) continue;
       const r = (x.data && x.data.report) || {};
-      rows.push({ id, name: u.name || u.first, n: (r.done || []).length, total: r.total || 0, t: x.t });
+      rows.push({ id, name: dreamName(u, r), n: (r.done || []).length, total: r.total || 0, t: x.t });
     }
     if (!rows.length) return screen(chat, msgId, "\u{1F4D6} <b>English for Dream</b>\nNobody has signed in with c-ID yet.\nenglishfordream.netlify.app", [[btn("\u{1F39B} Panel", "p:home")]]);
     rows.sort((a, b) => b.t - a.t);
@@ -400,7 +402,7 @@ async function panelDream(chat, msgId, uid) {
   const ch = (r.chapters || []).map(c => `${c[2] === c[3] ? "✅" : c[2] ? "◐" : "○"} ${esc(c[0])}. ${esc(c[1])} ${c[2]}/${c[3]}`).join("\n");
   const ex = (r.exams || []).slice(-5).map(e => `${esc(e.d)}: <b>${+e.pct}%</b> ${esc(e.band)}`).join(" · ") || "none yet";
   const qs = box.items.slice(-3).map(q => `• ${esc(day(q.t))}: ${esc(q.text.slice(0, 120))}`).join("\n");
-  const text = `\u{1F4D6} <b>${esc(u.name || u.first)}</b> · English for Dream\n` +
+  const text = `\u{1F4D6} <b>${esc(dreamName(u, r))}</b> · English for Dream\n` +
     `Synced ${dreamAgo(x.t)}${r.at ? ` (her device: ${dreamAgo(r.at)})` : ""}\n\n` +
     `\u{1F4CA} Lessons: <b>${(r.done || []).length}/${r.total || 0}</b> · \u{1F525} streak ${+r.streak || 0} · exam in ${esc(r.exam || "?")}\n` +
     (r.last ? `\u{1F4CD} Now reading: ${esc(r.last)}\n` : "") +
@@ -1130,7 +1132,8 @@ async function handle(req, context) {
         if (await limited("ask:" + me.uid, 40, 3600)) return json({ error: "Too many questions for now. Try again later." }, 429);
         const t = await get("meta/teacher");
         if (!t) return json({ error: "No teacher yet." }, 503);
-        const u = me.user, whoTxt = `${esc(u.name || u.first)}${u.username ? " @" + esc(u.username) : ""}`;
+        const app0 = await get("apps/" + me.uid + "/dream"), u = me.user;
+        const whoTxt = `${esc(dreamName(u, app0 && app0.data && app0.data.report))}${u.username ? " @" + esc(u.username) : ""}`;
         const r = await say(t.uid, `❓ <b>Question from ${whoTxt}</b> · English for Dream${lesson ? `\n\u{1F4D6} ${esc(lesson)}` : ""}\n\n${esc(text)}`,
           { reply_markup: { inline_keyboard: [[btn("↩️ Reply", "p:dm:" + u.id), btn("\u{1F4DA} Her progress", "p:dream:" + u.id)]] } });
         if (!r || !r.ok) return json({ error: "Telegram did not take it. Try again." }, 502);
