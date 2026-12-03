@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "Tenses review", focus: "simple and continuous · past, present, future · I work, I am working, I worked, I was working, I will work, I will be working",
+      date: "2026-12-03", path: "tenses/01/", key: "tr1", group: "Grammar", pri: 1 },
     { title: "I am reading! (present continuous)", focus: "Beginner · am / is / are + -ing · What are you doing? · Yes, I am.",
       date: "2026-11-30", path: "beginner/presentcont/", key: "bpc1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Future simple", focus: "will + verb · won’t · Will you…? Yes, I will. · offers and promises · tomorrow, next week",
