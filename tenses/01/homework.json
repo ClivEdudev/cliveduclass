@@ -1,0 +1,58 @@
+{
+  "label": "Revision",
+  "title": "Tenses review",
+  "minutes": 25,
+  "intro": "Past, now, future! Simple and continuous tenses.",
+  "intro_uz": "O’tgan, hozirgi va kelasi zamon: oddiy va davomiy.",
+  "message": "Homework · Tenses review. Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    {
+      "type": "gaps",
+      "title": "Write the verb in the right tense",
+      "uz": "Fe’lni to’g’ri zamonda yozing",
+      "items": [
+        "Dad usually ___ (drive) to work.",
+        "Listen! Madina ___ (sing).",
+        "Two days ago we ___ (go) to the bazaar.",
+        "At 6 yesterday it ___ (rain).",
+        "Next year I ___ (start) university.",
+        "At 10 tomorrow we ___ (swim).",
+        "Dilnoza ___ (not / like) tea.",
+        "They ___ (not / come) yesterday."
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Choose the right form",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "Look! The bus {is coming|comes}.",
+        "I {went|was going} to Bukhara last May.",
+        "She {doesn’t|didn’t} work on Sundays.",
+        "At 9 last night we {were|was} reading.",
+        "Tomorrow I {will call|call} you.",
+        "At 10 tomorrow I’ll be {working|work}."
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Uzbek → English",
+      "uz": "Ingliz tiliga tarjima qiling",
+      "items": [
+        "Qarang! Avtobus kelyapti.",
+        "Kecha men Samarqandga bordim.",
+        "Soat 8 da men uxlayotgan edim."
+      ]
+    },
+    {
+      "type": "write",
+      "title": "Write about your week",
+      "uz": "Haftangiz haqida yozing",
+      "items": {
+        "prompt": "Write 3 sentences: yesterday, at 8 last night and tomorrow.",
+        "hint": "Example: Every day I go to work. Yesterday I visited my aunt. At 8 last night I was cooking.",
+        "lines": 3
+      }
+    }
+  ]
+}

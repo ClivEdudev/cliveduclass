@@ -1,0 +1,87 @@
+{
+  "label": "Revision",
+  "title": "Tenses review",
+  "rule": "Present: I work · I am working.   Past: I worked / went · I was working.   Future: I will work · I will be working.",
+  "rule_uz": "Simple = habit, fact, finished action. Continuous = be + verb-ing, in progress at one moment.",
+  "parts": [
+    {
+      "type": "circle",
+      "title": "Choose the right form",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "My mother {cooks|is cooking} plov every Friday.",
+        "Look! It {snows|is snowing}.",
+        "Yesterday we {visited|were visiting} our grandma.",
+        "At 8 last night I {watched|was watching} TV.",
+        "I think it {will be|will being} cold tomorrow.",
+        "At this time tomorrow I {will fly|will be flying} to Istanbul.",
+        "She {doesn’t like|isn’t liking} coffee.",
+        "They {was|were} sleeping when I called."
+      ],
+      "answers": [
+        "cooks",
+        "is snowing",
+        "visited",
+        "was watching",
+        "will be",
+        "will be flying",
+        "doesn’t like",
+        "were"
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Write the verb in the right tense",
+      "uz": "Fe’lni to’g’ri zamonda yozing",
+      "items": [
+        "Bobur ___ (play) football every Sunday.",
+        "Be quiet! The baby ___ (sleep).",
+        "Last week Lola ___ (buy) a new phone.",
+        "I ___ (cook) when my phone rang.",
+        "Don’t worry, I ___ (help) you.",
+        "Don’t call at 7. We ___ (have) dinner.",
+        "I ___ (not / go) to school yesterday.",
+        "___ you ___ (see) Aziz last night?"
+      ],
+      "answers": [
+        "plays",
+        "is sleeping",
+        "bought",
+        "was cooking",
+        "will help",
+        "will be having",
+        "didn’t go",
+        "Did … see"
+      ]
+    },
+    {
+      "type": "transform",
+      "title": "Negatives and questions",
+      "uz": "Inkor va so’roq gap",
+      "items": [
+        [
+          "She works in a bank.",
+          "?"
+        ],
+        [
+          "They are watching TV.",
+          "-"
+        ],
+        [
+          "He went to Samarkand.",
+          "?"
+        ],
+        [
+          "It will rain tomorrow.",
+          "-"
+        ]
+      ],
+      "answers": [
+        "Does she work in a bank?",
+        "They aren’t watching TV.",
+        "Did he go to Samarkand?",
+        "It won’t rain tomorrow."
+      ]
+    }
+  ]
+}
