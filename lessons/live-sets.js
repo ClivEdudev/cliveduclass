@@ -666,6 +666,32 @@ window.LIVE_SETS = [
     ["“yordam bermoq” in English:", "help", "sell", "fly", "open"]
   ] },
   /* ---------- Group B · Beginner (beginner/NN/) ---------- */
+  { id: "bimp1", group: "b", path: "beginner/imperative/lesson.js", title: "Sit down! I have to go! (imperative and have to)", topic: "Beginner · Extra lesson · commands · have to", qs: [
+    ["“O’tiring!” =", "Sit down!", "Stand up!", "You sit down!", "Sitting down!"],
+    ["“Turing!” =", "Stand up!", "Sit down!", "Stand!", "You stand!"],
+    ["“Kitobingizni oching!” =", "Open your book!", "Close your book!", "You open book!", "Opening your book!"],
+    ["“Eshikni yoping!” =", "Close the door!", "Open the door!", "Look the door!", "Door close!"],
+    ["“Jim bo’ling!” =", "Be quiet!", "Is quiet!", "Quiet you!", "Don’t quiet!"],
+    ["“Yugurmang!” =", "Don’t run!", "No run!", "Not run!", "Run!"],
+    ["“Gaplashmang!” =", "Don’t talk!", "No talk!", "Talk!", "Doesn’t talk!"],
+    ["___ at the board, please.", "Look", "Looks", "Looking", "You look"],
+    ["___ to me!", "Listen", "Listens", "Listening", "You listen"],
+    ["___ here, please!", "Come", "Comes", "Coming", "Came"],
+    ["Which is right?", "Don’t sleep in class!", "No sleep in class!", "You not sleep in class!", "Not sleeping in class!"],
+    ["Which is right?", "Open the window, please.", "You open the window, please.", "Opens the window, please.", "Opening the window, please."],
+    ["I ___ to go.", "have", "has", "am", "is"],
+    ["She ___ to work.", "has", "have", "is", "are"],
+    ["You ___ to listen.", "have", "has", "are", "is"],
+    ["He ___ to cook.", "has", "have", "is", "do"],
+    ["We ___ to help.", "have", "has", "are", "is"],
+    ["Aziz has to ___.", "work", "works", "working", "worked"],
+    ["I have to ___ to school.", "go", "goes", "going", "went"],
+    ["“Men borishim kerak.” =", "I have to go.", "I has to go.", "I go have.", "I am go."],
+    ["“U ishlashi kerak.” =", "She has to work.", "She have to work.", "She has to works.", "She is have work."],
+    ["On Sunday I ___ have to work.", "don’t", "doesn’t", "not", "no"],
+    ["___ you have to work?", "Do", "Does", "Are", "Have"],
+    ["Do you have to go? — Yes, I ___.", "do", "have", "am", "does"]
+  ] },
   { id: "bpc1", group: "b", path: "beginner/presentcont/lesson.js", title: "I am reading! (present continuous)", topic: "Beginner · Extra lesson · am / is / are + -ing", qs: [
     ["I ___ reading.", "am", "is", "are", "be"],
     ["You ___ eating.", "are", "am", "is", "be"],

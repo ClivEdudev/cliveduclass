@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "Sit down! I have to go! (imperative and have to)", focus: "Beginner · Sit down! · Don’t run! · I have to go. · She has to work. · Do you have to…?",
+      date: "2026-12-03", path: "beginner/imperative/", key: "bimp1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Tenses review", focus: "simple and continuous · past, present, future · I work, I am working, I worked, I was working, I will work, I will be working",
       date: "2026-12-03", path: "tenses/01/", key: "tr1", group: "Grammar", pri: 1 },
     { title: "I am reading! (present continuous)", focus: "Beginner · am / is / are + -ing · What are you doing? · Yes, I am.",
