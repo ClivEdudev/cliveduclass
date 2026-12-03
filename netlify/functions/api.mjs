@@ -62,7 +62,9 @@ const skey = tok => "sessions/" + sha("clv-session:" + tok);
 /* ---------- c-ID: one number per Telegram account ----------
    12 digits: 2 for the year it was issued, 9 random, 1 Luhn check digit. Shown as "2611 4832 0075". */
 function luhn(d) { let s = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2 === 0) { n *= 2; if (n > 9) n -= 9; } s += n; } return String((10 - s % 10) % 10); }
-const cidOk = n => /^\d{12}$/.test(n) && luhn(n.slice(0, 11)) === n[11];
+/* the developer's own number: all sevens (it breaks the check digit on purpose, so nobody else can ever be issued it) */
+const DEV_CID = "777777777777", DEV_FROM = "265366036787";
+const cidOk = n => n === DEV_CID || (/^\d{12}$/.test(n) && luhn(n.slice(0, 11)) === n[11]);
 async function ensureCid(u) {
   if (u.cid && cidOk(u.cid)) return u;
   for (let i = 0; i < 8; i++) {
@@ -1080,6 +1082,17 @@ async function handle(req, context) {
     const touch = async () => { if (Date.now() - (me.user.lastSeen || 0) > 60e3) { me.user.lastSeen = Date.now(); await put("users/" + me.uid, me.user); } };
 
     if (!me.user.cid) await ensureCid(me.user);
+    /* one-time move of the developer's card to 7777 7777 7777; the old number is retired and points nowhere */
+    if (me.user.cid === DEV_FROM) {
+      const taken = await get("cids/" + DEV_CID);
+      if (!taken || String(taken.uid) === me.uid) {
+        await put("cids/" + DEV_CID, { uid: me.uid, t: Date.now() });
+        await put("cids/" + DEV_FROM, { uid: me.uid, retired: Date.now() });
+        me.user.cidOld = (me.user.cidOld || []).concat([DEV_FROM]).slice(-10);
+        me.user.cid = DEV_CID; me.user.cidAt = Date.now();
+        await put("users/" + me.uid, me.user);
+      }
+    }
     if (path === "/me") {
       await touch();
       const p = await get("progress/" + me.uid), t = await isTeacher(me.uid);
