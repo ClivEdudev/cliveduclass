@@ -1,0 +1,58 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "Sit down! I have to go!",
+  "minutes": 20,
+  "intro": "Commands (Sit down! Don’t run!) and have to (I have to go. She has to work.).",
+  "intro_uz": "Buyruqlar va have to: kerak.",
+  "message": "Beginner · Sit down! I have to go! (imperative and have to). Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    {
+      "type": "circle",
+      "title": "Choose the right word",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "{Close|Closes} the door.",
+        "{Look|You look} at the board.",
+        "{Don’t|No} eat in class!",
+        "Be {quiet|quietly}, please.",
+        "You {have|has} to listen.",
+        "He {has|have} to work.",
+        "I have to {go|going}.",
+        "She has to {wash|washes} the car."
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Write Don’t or have to / has to",
+      "uz": "Don’t, have to yoki has to yozing",
+      "items": [
+        "___ run in class!",
+        "___ sleep in class!",
+        "I ___ go to school.",
+        "My father ___ work.",
+        "We ___ help our mother.",
+        "Dilnoza ___ cook."
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Put the words in order",
+      "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "down / Sit / please",
+        "talk / Don’t / !",
+        "to / I / go / have"
+      ]
+    },
+    {
+      "type": "write",
+      "title": "What do you have to do?",
+      "uz": "Nima qilishingiz kerak? Yozing",
+      "items": {
+        "prompt": "Write 3 sentences: what do you and your family have to do today?",
+        "hint": "Example: I have to go to school. My mother has to cook.",
+        "lines": 3
+      }
+    }
+  ]
+}

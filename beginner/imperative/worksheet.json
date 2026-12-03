@@ -1,0 +1,93 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "Sit down! I have to go!",
+  "rule": "Commands: verb first. Sit down! Open your book! Don’t run!   Have to: I / you / we / they have to go. He / she has to go.",
+  "rule_uz": "Buyruq: fe’l birinchi, “you” yo’q. have to = kerak: Men borishim kerak.",
+  "parts": [
+    {
+      "type": "match",
+      "title": "New words",
+      "uz": "Yangi so’zlar: so’z va tarjimasi",
+      "items": [
+        [
+          "sit down",
+          "o’tirmoq"
+        ],
+        [
+          "stand up",
+          "turmoq"
+        ],
+        [
+          "open",
+          "ochmoq"
+        ],
+        [
+          "close",
+          "yopmoq"
+        ],
+        [
+          "look",
+          "qaramoq"
+        ],
+        [
+          "listen",
+          "tinglamoq"
+        ]
+      ],
+      "answers": [
+        "o’tirmoq",
+        "turmoq",
+        "ochmoq",
+        "yopmoq",
+        "qaramoq",
+        "tinglamoq"
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Choose the right word",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "{Sit|You sit} down, please.",
+        "{Don’t|No} run!",
+        "{Open|Opens} your book.",
+        "{Don’t talk|Not talk}!",
+        "I {have|has} to go.",
+        "She {has|have} to work.",
+        "We {have|has} to help.",
+        "He has to {cook|cooks}."
+      ],
+      "answers": [
+        "Sit",
+        "Don’t",
+        "Open",
+        "Don’t talk",
+        "have",
+        "has",
+        "have",
+        "cook"
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Write have to or has to",
+      "uz": "have to yoki has to yozing",
+      "items": [
+        "I ___ work.",
+        "My mother ___ cook.",
+        "You ___ listen.",
+        "Aziz ___ go to school.",
+        "They ___ help.",
+        "Lola ___ read."
+      ],
+      "answers": [
+        "have to",
+        "has to",
+        "have to",
+        "has to",
+        "have to",
+        "has to"
+      ]
+    }
+  ]
+}
