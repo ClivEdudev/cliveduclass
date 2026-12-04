@@ -44,9 +44,9 @@
       "title": "Boss level: my week",
       "uz": "Haftam haqida yozing",
       "items": {
-        "prompt": "Write 4 long sentences about you: can, there is, every day, now, have to or will.",
+        "prompt": "Write 3 long sentences about you: can, there is, every day, now, have to or will.",
         "hint": "Example: Every Sunday I usually play football with my friends in the park.",
-        "lines": 4
+        "lines": 3
       }
     }
   ]
