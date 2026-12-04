@@ -1,0 +1,61 @@
+{
+  "label": "Speaking · All our grammar",
+  "title": "Sentence Factory",
+  "rule": "English word order: who → verb → what → where → when.   My mother cooks plov at home every Friday.",
+  "rule_uz": "Inglizchada fe’l egadan keyin keladi, o’zbekchadagidek oxirida emas.",
+  "parts": [
+    {
+      "type": "order",
+      "title": "Level 1: put the words in order",
+      "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "swim / I / can",
+        "are / my / These / books",
+        "is / He / now / sleeping",
+        "car / This / Aziz’s / is"
+      ],
+      "answers": [
+        "I can swim.",
+        "These are my books.",
+        "He is sleeping now.",
+        "This is Aziz’s car."
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Level 2: choose the right form",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "There {are|is} some apples on the table.",
+        "She can {speak|speaks} German.",
+        "Is there {any|some} milk?",
+        "How {many|much} students are there?",
+        "He {doesn’t|don’t} drink coffee.",
+        "She {has|have} to work today."
+      ],
+      "answers": [
+        "are",
+        "speak",
+        "any",
+        "many",
+        "doesn’t",
+        "has"
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Level 3: long sentences",
+      "uz": "Uzun gaplar: tartib bilan yozing",
+      "items": [
+        "never / on Sundays / My / works / mother",
+        "can’t / because / I / come / have to / I / work",
+        "are / What / doing / your friends / now / ?"
+      ],
+      "answers": [
+        "My mother never works on Sundays.",
+        "I can’t come because I have to work.",
+        "What are your friends doing now?"
+      ]
+    }
+  ]
+}

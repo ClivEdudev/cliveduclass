@@ -1,0 +1,53 @@
+{
+  "label": "Speaking · All our grammar",
+  "title": "Sentence Factory",
+  "minutes": 25,
+  "intro": "Make sentences with all our grammar: easy → hard.",
+  "intro_uz": "Barcha grammatikamiz bilan gap tuzing: osondan qiyinga.",
+  "message": "Homework · Sentence Factory. Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    {
+      "type": "order",
+      "title": "Level 1: put the words in order",
+      "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "a / There / bank / is / here",
+        "drink / I / tea / always",
+        "under / The / is / cat / the table"
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Level 2: choose the right form",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "Look! Lola {is cooking|cooks}.",
+        "My father {works|is work} in a bank.",
+        "How {much|many} water?",
+        "{Whose|Who} bag is this?",
+        "We will {visit|visiting} Bukhara.",
+        "I get up {at|on} seven."
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Level 3: make it bigger",
+      "uz": "Gapni kattalashtiring",
+      "items": [
+        "I drink tea. + always · in the morning",
+        "There is a cafe. + nice · next to the park",
+        "She is reading. + a book · now"
+      ]
+    },
+    {
+      "type": "write",
+      "title": "Boss level: my week",
+      "uz": "Haftam haqida yozing",
+      "items": {
+        "prompt": "Write 4 long sentences about you: can, there is, every day, now, have to or will.",
+        "hint": "Example: Every Sunday I usually play football with my friends in the park.",
+        "lines": 4
+      }
+    }
+  ]
+}
