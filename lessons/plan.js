@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "Sentence Factory", focus: "make sentences with all our grammar (no past tenses) · easy → hard · join sentences · story chain",
+      date: "2026-12-04", path: "sentences/01/", key: "sb1", group: "Speaking", pri: 1 },
     { title: "Sit down! I have to go! (imperative and have to)", focus: "Beginner · Sit down! · Don’t run! · I have to go. · She has to work. · Do you have to…?",
       date: "2026-12-03", path: "beginner/imperative/", key: "bimp1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Tenses review", focus: "simple and continuous · past, present, future · I work, I am working, I worked, I was working, I will work, I will be working",
