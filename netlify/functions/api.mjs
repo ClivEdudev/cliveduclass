@@ -141,10 +141,10 @@ const CLIENTS = {
 };
 const devOrigins = () => env("CID_DEV_ORIGIN").split(",").map(x => x.trim()).filter(Boolean);
 const clientOrigins = app => (CLIENTS[app] ? CLIENTS[app].origins : []).concat(env("CID_DEV_ORIGIN") ? devOrigins() : []);
-const ORIGINS = [/^https:\/\/clivedu\.me$/, /^https:\/\/cliveduclass\.netlify\.app$/, /^https:\/\/([a-z0-9-]+--)?clivesystems\.netlify\.app$/];
+const ORIGINS = [/^https:\/\/clivedu\.me$/, /^https:\/\/cliveduclass\.netlify\.app$/, /^https:\/\/([a-z0-9-]+--)?clivesystems\.netlify\.app$/, /^https:\/\/(www\.)?clivesystems\.online$/];
 const allowed = o => !!o && (ORIGINS.some(r => r.test(o)) || Object.values(CLIENTS).some(c => c.origins.includes(o)) || devOrigins().includes(o));
 const HUB = o => !!o && (ORIGINS.some(r => r.test(o)) || devOrigins().includes(o));
-const siteLabel = o => /clivesystems/.test(o || "") ? "c-ID · clivesystems.netlify.app" : "clivedu.me";
+const siteLabel = o => /clivesystems/.test(o || "") ? "c-ID · clivesystems.online" : "clivedu.me";
 const CFILE_MAX = 4 * 1024 * 1024, CFILE_QUOTA = 100 * 1024 * 1024;  /* c-ID files: 4 MB each (Netlify request limit), 100 MB per person */
 const PHOTO_MAX = 160 * 1024, APP_MAX = 300 * 1024, APPS = ["clive", "vaqt", "sprachwerk", "vault", "clivedu", "dream"];
 function imageType(buf) {
