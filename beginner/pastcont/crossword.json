@@ -1,0 +1,22 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "I was sleeping!",
+  "intro": "Read the sentence. Write the missing word in the boxes. Every word is from today’s lesson.",
+  "intro_uz": "Gapni o’qing. Tushib qolgan so’zni kataklarga yozing.",
+  "words": [
+    ["SLEEPING", "At 11 o’clock last night I was ___ in my bed."],
+    ["COOKING", "My mother was ___ plov in the kitchen."],
+    ["PLAYING", "The boys were ___ football in the park."],
+    ["WATCHING", "We were ___ TV in the evening."],
+    ["READING", "Lola was ___ a book."],
+    ["EATING", "I was ___ breakfast at 7 o’clock."],
+    ["WALKING", "They were ___ in the park."],
+    ["WRITING", "He was ___ a letter."],
+    ["WAS", "I ___ working. (was / were)"],
+    ["WERE", "They ___ sleeping. (was / were)"],
+    ["DOING", "What were you ___ at 8 o’clock?"],
+    ["NIGHT", "What were you doing last ___?"],
+    ["DRINKING", "My father was ___ tea."],
+    ["YESTERDAY", "the day before today = kecha"]
+  ]
+}

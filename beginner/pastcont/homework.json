@@ -1,0 +1,19 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "I was sleeping!",
+  "minutes": 20,
+  "intro": "Past continuous: I was sleeping. They were playing.",
+  "intro_uz": "O’tgan davomli zamon: was / were + -ing.",
+  "message": "Beginner · I was sleeping! (past continuous). Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    { "type": "gaps", "title": "Write was or were", "uz": "was yoki were yozing",
+      "items": ["My father ___ working.","The children ___ playing.","I ___ eating breakfast.","We ___ watching TV.","Lola ___ reading.","You ___ sleeping."] },
+    { "type": "circle", "title": "Choose the right word", "uz": "To’g’risini aylantiring",
+      "items": ["She was {cooking|cook}.","They {weren’t|wasn’t} sleeping.","{Were|Was} you reading?","He {wasn’t|weren’t} working.","Was he eating? Yes, he {was|were}.","Were they playing? No, they {weren’t|wasn’t}."] },
+    { "type": "order", "title": "Put the words in order", "uz": "So’zlarni tartib bilan yozing",
+      "items": ["was / My mother / cooking","weren’t / We / TV / watching","doing / were / What / you / ?"] },
+    { "type": "write", "title": "Last night at 8 o’clock", "uz": "Kecha soat 8 da nima qilayotgan edingiz?",
+      "items": { "prompt": "Write 3 sentences: what were you and your family doing at 8 o’clock last night?",
+                 "hint": "Example: I was reading. My mother was cooking. My brothers were playing.", "lines": 3 } }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "I was sleeping!",
+  "rule": "was / were + verb-ing.   I / he / she / it → was.   you / we / they → were.   No: wasn’t / weren’t.   Question: Were you sleeping? — Yes, I was.",
+  "rule_uz": "Men uxlayotgan edim = I was sleeping. O’tmishdagi bir paytda davom etayotgan ish.",
+  "parts": [
+    { "type": "circle", "title": "Was or were?", "uz": "To’g’risini aylantiring",
+      "items": ["I {was|were} sleeping.","They {were|was} playing.","She {was|were} cooking.","We {were|was} eating.","He {was|were} reading.","You {were|was} walking."],
+      "answers": ["was","were","was","were","was","were"] },
+    { "type": "gaps", "title": "Write the -ing word", "uz": "-ing so’zini yozing",
+      "items": ["My mother was ___ (cook).","The boys were ___ (play).","I was ___ (watch) TV.","Aziz was ___ (sleep)."],
+      "answers": ["cooking","playing","watching","sleeping"] },
+    { "type": "gaps", "title": "wasn’t or weren’t?", "uz": "wasn’t yoki weren’t yozing",
+      "items": ["I ___ working.","They ___ sleeping.","She ___ reading.","We ___ playing."],
+      "answers": ["wasn’t","weren’t","wasn’t","weren’t"] },
+    { "type": "order", "title": "Put the words in order", "uz": "So’zlarni tartib bilan yozing",
+      "items": ["was / I / sleeping","were / you / What / doing / ?","Were / playing / they / ?"],
+      "answers": ["I was sleeping.","What were you doing?","Were they playing?"] }
+  ]
+}
