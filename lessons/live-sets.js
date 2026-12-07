@@ -698,6 +698,32 @@ window.LIVE_SETS = [
     ["“yordam bermoq” in English:", "help", "sell", "fly", "open"]
   ] },
   /* ---------- Group B · Beginner (beginner/NN/) ---------- */
+  { id: "bpcont1", group: "b", path: "beginner/pastcont/lesson.js", title: "I was sleeping! (past continuous)", topic: "Beginner · Extra lesson · was / were + -ing", qs: [
+    ["I ___ sleeping.", "was", "were", "am", "is"],
+    ["They ___ playing.", "were", "was", "is", "am"],
+    ["She ___ cooking.", "was", "were", "are", "be"],
+    ["We ___ eating.", "were", "was", "is", "am"],
+    ["He ___ reading.", "was", "were", "are", "am"],
+    ["You ___ walking.", "were", "was", "is", "am"],
+    ["sleep → ?", "sleeping", "sleepping", "sleeped", "sleeps"],
+    ["cook → ?", "cooking", "cookking", "cooked", "cooks"],
+    ["watch → ?", "watching", "watchs", "watched", "watcheing"],
+    ["My mother was ___.", "cooking", "cook", "cooks", "cooked"],
+    ["They were ___ football.", "playing", "play", "plays", "played"],
+    ["was not = ?", "wasn’t", "weren’t", "isn’t", "don’t"],
+    ["were not = ?", "weren’t", "wasn’t", "aren’t", "didn’t"],
+    ["I ___ working. (no)", "wasn’t", "weren’t", "not", "don’t"],
+    ["They ___ sleeping. (no)", "weren’t", "wasn’t", "not", "aren’t"],
+    ["___ you reading?", "Were", "Was", "Are", "Do"],
+    ["___ she cooking?", "Was", "Were", "Is", "Does"],
+    ["Were you sleeping? — Yes, I ___.", "was", "were", "am", "did"],
+    ["Was he working? — No, he ___.", "wasn’t", "weren’t", "isn’t", "didn’t"],
+    ["Were they playing? — No, they ___.", "weren’t", "wasn’t", "aren’t", "don’t"],
+    ["What ___ you doing at 8?", "were", "was", "are", "did"],
+    ["“Men uxlayotgan edim.” =", "I was sleeping.", "I were sleeping.", "I am sleeping.", "I sleeping."],
+    ["“Ular o’ynayotgan edi.” =", "They were playing.", "They was playing.", "They are playing.", "They playing."],
+    ["Which is right?", "We were eating.", "We was eating.", "We were eat.", "We eating."]
+  ] },
   { id: "bimp1", group: "b", path: "beginner/imperative/lesson.js", title: "Sit down! I have to go! (imperative and have to)", topic: "Beginner · Extra lesson · commands · have to", qs: [
     ["“O’tiring!” =", "Sit down!", "Stand up!", "You sit down!", "Sitting down!"],
     ["“Turing!” =", "Stand up!", "Sit down!", "Stand!", "You stand!"],

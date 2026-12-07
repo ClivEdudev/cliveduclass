@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "I was sleeping! (past continuous)", focus: "Beginner · was / were + -ing · wasn’t / weren’t · Were you…? · What were you doing at 8?",
+      date: "2026-12-07", path: "beginner/pastcont/", key: "bpcont1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Sentence Factory", focus: "make sentences with all our grammar (no past tenses) · easy → hard · join sentences · story chain",
       date: "2026-12-04", path: "sentences/01/", key: "sb1", group: "Speaking", pri: 1 },
     { title: "Sit down! I have to go! (imperative and have to)", focus: "Beginner · Sit down! · Don’t run! · I have to go. · She has to work. · Do you have to…?",
