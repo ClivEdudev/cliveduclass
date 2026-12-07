@@ -1,24 +1,17 @@
 {
   "label": "Beginner · Extra lesson",
   "title": "I was sleeping! · Words",
-  "intro": "Read the clue. Write the English word in the boxes. All words are from today’s lesson.",
-  "intro_uz": "Izohni o’qing. Inglizcha so’zni kataklarga yozing.",
+  "landscape": true,
+  "intro": "Translate the Uzbek word into English. Write it in the boxes.",
+  "intro_uz": "O’zbekcha so’zni ingliz tiliga tarjima qiling va kataklarga yozing.",
   "words": [
-    ["SLEEP", "You do this in your bed at night. (uxlamoq)"],
-    ["COOK", "Mother does this in the kitchen: make plov. (ovqat pishirmoq)"],
-    ["READ", "You do this with a book. (o’qimoq)"],
-    ["WRITE", "You do this with a pen. (yozmoq)"],
-    ["WALK", "You go on your feet, not by car. (yurmoq)"],
-    ["DRINK", "You do this with tea or water. (ichmoq)"],
-    ["PLAY", "Children ___ football in the park. (o’ynamoq)"],
-    ["WATCH", "You do this with TV. (tomosha qilmoq)"],
-    ["BREAKFAST", "You eat it in the morning. (nonushta)"],
-    ["KITCHEN", "The room where you cook. (oshxona)"],
-    ["PARK", "A green place with trees in town. (park, bog’)"],
-    ["FOOTBALL", "A game with a ball and two teams. (futbol)"],
-    ["NIGHT", "After evening — it’s dark. (tun)"],
-    ["MORNING", "The time after you get up. (ertalab)"],
-    ["YESTERDAY", "The day before today. (kecha)"],
-    ["WORK", "Father goes to ___ every day. (ish, ishlamoq)"]
+    ["SLEEP", "uxlamoq"], ["EAT", "yemoq"], ["DRINK", "ichmoq"], ["READ", "o’qimoq"],
+    ["WRITE", "yozmoq"], ["COOK", "ovqat pishirmoq"], ["PLAY", "o’ynamoq"], ["WATCH", "tomosha qilmoq"],
+    ["WALK", "yurmoq"], ["WORK", "ishlamoq"], ["SWIM", "suzmoq"], ["SING", "qo’shiq aytmoq"],
+    ["RUN", "yugurmoq"], ["LISTEN", "tinglamoq"], ["OPEN", "ochmoq"], ["CLOSE", "yopmoq"],
+    ["BREAKFAST", "nonushta"], ["DINNER", "kechki ovqat"], ["KITCHEN", "oshxona"], ["NIGHT", "tun"],
+    ["MORNING", "ertalab"], ["EVENING", "kechqurun"], ["YESTERDAY", "kecha"], ["MOTHER", "ona"],
+    ["FATHER", "ota"], ["BOOK", "kitob"], ["LETTER", "xat"], ["WATER", "suv"],
+    ["BREAD", "non"], ["SCHOOL", "maktab"]
   ]
 }

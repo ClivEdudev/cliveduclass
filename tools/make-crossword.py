@@ -6,7 +6,8 @@
 crossword.json:
   { "label": "Beginner · Extra lesson", "title": "I was sleeping!",
     "intro": "Read the clue. Write the word in the boxes.", "intro_uz": "…",
-    "words": [ ["SLEEPING", "At night I was ___ in my bed."], ... ] }
+    "words": [ ["SLEEPING", "At night I was ___ in my bed."], ... ],
+    "landscape": true }   (optional: A4 landscape, grid on the left, clues on the right; good for 25–30 words)
 Words are letters only (no spaces or apostrophes). The layout is found automatically.
 """
 import importlib.util, json, os, random, sys
@@ -72,6 +73,7 @@ def try_layout(words, rnd):
 
 
 def best_layout(words, tries=400, maxw=15, maxh=15):
+    """Try many random orders; keep the layout that places every word in the squarest small grid."""
     best = None
     for t in range(tries):
         placed, grid, box, miss = try_layout(words, random.Random(t))
@@ -86,7 +88,8 @@ def best_layout(words, tries=400, maxw=15, maxh=15):
 
 def draw(path, data, placed, grid, box, key=False):
     r0, c0, h, w = box
-    W, H = mh.W, mh.Hh
+    land = data.get("landscape")
+    W, H = (mh.Hh, mh.W) if land else (mh.W, mh.Hh)
     c = canvas.Canvas(path, pagesize=(W, H))
     c.setTitle(("Answer key · " if key else "Crossword · ") + data["title"]); c.setAuthor("Imonqulov Baxriddin")
     # top bar like the other sheets
@@ -104,7 +107,7 @@ def draw(path, data, placed, grid, box, key=False):
     c.drawString(14 * mm, y, "Name: ______________________        Date: ____________        Score: ____ / %d" % len(placed))
     y -= 6 * mm
     if data.get("intro"):
-        c.setFillColor(colors.HexColor("#FFEFB8")); c.roundRect(14 * mm, y - 9 * mm, W - 28 * mm, 10 * mm, 2 * mm, stroke=0, fill=1)
+        c.setFillColor(colors.HexColor("#FFEFB8")); c.roundRect(14 * mm, y - 9 * mm, (W - 28 * mm) if not land else 170 * mm, 10 * mm, 2 * mm, stroke=0, fill=1)
         c.setFillColor(mh.INK); c.setFont(mh.FB, 9.5); c.drawString(17 * mm, y - 3.2 * mm, data["intro"])
         c.setFont(mh.F, 8.5); c.setFillColor(mh.SLATE); c.drawString(17 * mm, y - 7.2 * mm, data.get("intro_uz", ""))
         y -= 13 * mm
@@ -113,9 +116,14 @@ def draw(path, data, placed, grid, box, key=False):
     starts = sorted({(r, cc) for _, r, cc, _, _ in placed})
     num = {s: i + 1 for i, s in enumerate(starts)}
     # grid
-    maxgw, maxgh = W - 28 * mm, 125 * mm
-    cell = min(maxgw / w, maxgh / h, 10 * mm)
-    gx = (W - cell * w) / 2; gy = y - 2 * mm
+    if land:
+        maxgw, maxgh = 178 * mm, y - 20 * mm
+        cell = min(maxgw / w, maxgh / h, 10 * mm)
+        gx = 14 * mm + (maxgw - cell * w) / 2; gy = y - 2 * mm
+    else:
+        maxgw, maxgh = W - 28 * mm, 125 * mm
+        cell = min(maxgw / w, maxgh / h, 10 * mm)
+        gx = (W - cell * w) / 2; gy = y - 2 * mm
     for (r, cc), ch in grid.items():
         x = gx + (cc - c0) * cell; yy = gy - (r - r0 + 1) * cell
         c.setFillColor(colors.white); c.setStrokeColor(mh.INK); c.setLineWidth(0.9)
@@ -129,9 +137,13 @@ def draw(path, data, placed, grid, box, key=False):
     # clues in two columns
     across = sorted([(num[(r, cc)], w_, cl) for w_, r, cc, d, cl in placed if d == "A"])
     down = sorted([(num[(r, cc)], w_, cl) for w_, r, cc, d, cl in placed if d == "D"])
-    colw = (W - 28 * mm - 8 * mm) / 2
+    if land:
+        left0 = 14 * mm + 178 * mm + 8 * mm; colw = (W - 14 * mm - left0 - 6 * mm) / 2; y = H - 22 * mm
+    else:
+        left0 = 14 * mm; colw = (W - 28 * mm - 8 * mm) / 2
+    gap = 6 * mm if land else 8 * mm
     for k, (title, items) in enumerate([("Across →", across), ("Down ↓", down)]):
-        x = 14 * mm + k * (colw + 8 * mm); yy = y
+        x = left0 + k * (colw + gap); yy = y
         c.setFillColor(mh.INK); c.setFont(mh.FB, 12); c.drawString(x, yy, title); yy -= 6 * mm
         for n, word, clue in items:
             text = "%d.  %s  (%d)" % (n, clue, len(word))
@@ -152,7 +164,7 @@ def draw(path, data, placed, grid, box, key=False):
 def main(src):
     data = json.load(open(src, encoding="utf-8"))
     words = [(w.upper(), cl) for w, cl in data["words"]]
-    placed, grid, box = best_layout(words)
+    placed, grid, box = best_layout(words, tries=1500, maxw=24, maxh=17) if data.get("landscape") else best_layout(words)
     d = os.path.dirname(src)
     draw(os.path.join(d, "crossword.pdf"), data, placed, grid, box)
     draw(os.path.join(d, "crossword-key.pdf"), data, placed, grid, box, key=True)
