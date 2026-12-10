@@ -407,7 +407,9 @@ async function dreamNews(u, prevData, data) {
   const exams = Array.isArray(r.exams) ? r.exams : [], newEx = exams.slice((pr.exams || []).length);
   const lines = [];
   if (fresh.length) lines.push(`✅ Finished: ${fresh.slice(0, 8).map(x => esc(x[1])).join(", ")}${fresh.length > 8 ? ` +${fresh.length - 8} more` : ""}`);
-  newEx.slice(-3).forEach(e => lines.push(`\u{1F4DD} Mock exam: <b>${+e.pct}%</b> · ${esc(e.band)} (${+e.n} questions)`));
+  newEx.slice(-3).forEach(e => lines.push(`\u{1F4DD} ${e.mode === "plus" ? "Exam+ (hard)" : "Mock exam"}: <b>${+e.pct}%</b> · ${esc(e.band)} (${+e.n} questions)`));
+  const hadB = new Set(pr.badges || []), newB = (Array.isArray(r.badges) ? r.badges : []).filter(b => !hadB.has(b));
+  if (newB.length) lines.push(`\u{1F3C5} New badge: ${newB.slice(0, 5).map(esc).join(", ")}`);
   if (!lines.length) return;
   return say(t.uid, `\u{1F4D6} <b>${name}</b> · English for Dream\n${lines.join("\n")}${tail}`, kb2);
 }
@@ -429,13 +431,21 @@ async function panelDream(chat, msgId, uid) {
   if (!x || !u) return screen(chat, msgId, "No English for Dream progress for this person yet.", [[btn("← English for Dream", "p:dream"), btn("\u{1F39B} Panel", "p:home")]]);
   const r = (x.data && x.data.report) || {}, box = (await get("asks/" + uid)) || { items: [] };
   const ch = (r.chapters || []).map(c => `${c[2] === c[3] ? "✅" : c[2] ? "◐" : "○"} ${esc(c[0])}. ${esc(c[1])} ${c[2]}/${c[3]}`).join("\n");
-  const ex = (r.exams || []).slice(-5).map(e => `${esc(e.d)}: <b>${+e.pct}%</b> ${esc(e.band)}`).join(" · ") || "none yet";
+  const ex = (r.exams || []).slice(-5).map(e => `${esc(e.d)}${e.mode === "plus" ? " Exam+" : ""}: <b>${+e.pct}%</b> ${esc(e.band)}`).join(" · ") || "none yet";
+  const chal = Array.isArray(r.challenge) ? r.challenge : [], chalPct = chal.length ? Math.round(chal.reduce((a, c) => a + (+c[1] || 0) / (+c[2] || 1), 0) / chal.length * 100) : 0;
+  const dly = r.daily || {}, rv = r.review || {}, gm = r.games || {};
+  const extra = (chal.length || dly.total || rv.open || rv.mastered || gm.det || gm.eh || gm.tf || gm.lt) ?
+    `\u{1F3AF} Challenge rounds: ${chal.length}/${r.total || 0}${chal.length ? ` · average ${chalPct}%` : ""}\n` +
+    `\u{1F4C5} Daily Page: ${dly.today === null || dly.today === undefined ? "not done today" : `today ${+dly.today}/8`} · streak ${+dly.streak || 0} · ${+dly.total || 0} done\n` +
+    `\u{1F5C2} Review Pile: ${+rv.due || 0} due · ${+rv.open || 0} waiting · ${+rv.mastered || 0} mastered\n` +
+    `\u{1F3B2} Best: Detective ${+gm.det || 0} · Error Hunt ${+gm.eh || 0}/10 · Transformations ${+gm.tf || 0}/6 · Lightning ${+gm.lt || 0}\n` +
+    ((r.badges || []).length ? `\u{1F3C5} Badges (${r.badges.length}): ${r.badges.slice(-6).map(esc).join(", ")}\n` : "") : "";
   const qs = box.items.slice(-3).map(q => `• ${esc(day(q.t))}: ${esc(q.text.slice(0, 120))}`).join("\n");
   const text = `\u{1F4D6} <b>${esc(dreamName(u, r))}</b> · English for Dream\n` +
     `Synced ${dreamAgo(x.t)}${r.at ? ` (her device: ${dreamAgo(r.at)})` : ""}\n\n` +
     `\u{1F4CA} Lessons: <b>${(r.done || []).length}/${r.total || 0}</b> · \u{1F525} streak ${+r.streak || 0} · exam in ${esc(r.exam || "?")}\n` +
     (r.last ? `\u{1F4CD} Now reading: ${esc(r.last)}\n` : "") +
-    `\u{1F4DD} Mock exams: ${ex}\n` +
+    `\u{1F4DD} Mock exams: ${ex}\n` + extra +
     ((r.weak || []).length ? `\u{1F3AF} Needs work (&lt;75%): ${r.weak.slice(0, 8).map(esc).join(", ")}\n` : "") +
     `\n${ch}` + (qs ? `\n\n❓ <b>Latest questions</b>\n${qs}` : "");
   return screen(chat, msgId, text.slice(0, 4000), [[btn("↩️ Message her", "p:dm:" + uid), btn("\u{1F504} Refresh", "p:dream:" + uid)], [btn("← English for Dream", "p:dream"), btn("\u{1F39B} Panel", "p:home")]]);
