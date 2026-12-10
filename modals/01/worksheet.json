@@ -1,0 +1,134 @@
+{
+  "label": "Grammar · Elementary",
+  "title": "Should and be able to",
+  "rule": "should / shouldn’t + verb = advice: You should rest. You shouldn’t eat late.   be able to = can: I am able to swim. I will be able to drive. I was able to come.",
+  "rule_uz": "should = …ish kerak (maslahat). be able to = qila olmoq: will be able to = qila olaman (kelajakda), was able to = qila oldim.",
+  "parts": [
+    {
+      "type": "circle",
+      "title": "Should or shouldn’t?",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "You are tired. You {should|shouldn’t} go to bed.",
+        "It’s very cold. You {shouldn’t|should} wear a T-shirt.",
+        "He has a toothache. He {should|shouldn’t} see a dentist.",
+        "You {shouldn’t|should} eat a lot of sweets.",
+        "She has an exam tomorrow. She {should|shouldn’t} study.",
+        "You {shouldn’t|should} drive fast in town."
+      ],
+      "answers": [
+        "should",
+        "shouldn’t",
+        "should",
+        "shouldn’t",
+        "should",
+        "shouldn’t"
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Give advice: should + a verb",
+      "uz": "Maslahat bering",
+      "items": [
+        "I’m hungry. — You ___ something.",
+        "I have a headache. — You ___ a tablet.",
+        "My English is bad. — You ___ every day.",
+        "I’m always late. — You ___ up earlier.",
+        "My phone is broken. — You ___ a new one.",
+        "I’m thirsty. — You ___ some water."
+      ],
+      "answers": [
+        "should eat",
+        "should take",
+        "should practise / study",
+        "should get",
+        "should buy",
+        "should drink"
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Put the words in order",
+      "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "should / You / a doctor / see",
+        "shouldn’t / We / here / park",
+        "be / I / to / will / able / drive",
+        "able / Were / to / you / come / ?"
+      ],
+      "answers": [
+        "You should see a doctor.",
+        "We shouldn’t park here.",
+        "I will be able to drive.",
+        "Were you able to come?"
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Choose the right form of be able to",
+      "uz": "be able to ning to’g’ri shaklini tanlang",
+      "items": [
+        "I {am|is} able to swim.",
+        "She {is|are} able to speak French.",
+        "Next year I {will be|am being} able to drive.",
+        "Yesterday I {was|were} able to finish my homework.",
+        "They {weren’t|wasn’t} able to come last night."
+      ],
+      "answers": [
+        "am",
+        "is",
+        "will be",
+        "was",
+        "weren’t"
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "can → be able to",
+      "uz": "can o’rniga be able to yozing",
+      "items": [
+        "I can cook plov. → I ___ cook plov.",
+        "She can’t ski. → She ___ ski.",
+        "Can you come tomorrow? → ___ you ___ come tomorrow?",
+        "In 5 years I ___ (speak) English very well.",
+        "Last week I was ill, so I ___ (not) go to school."
+      ],
+      "answers": [
+        "am able to",
+        "isn’t able to",
+        "Will … be able to",
+        "will be able to speak",
+        "wasn’t able to"
+      ]
+    },
+    {
+      "type": "transform",
+      "title": "Questions and negatives",
+      "uz": "So’roq va inkor gap",
+      "items": [
+        [
+          "You should call him.",
+          "?"
+        ],
+        [
+          "He should drink coffee at night.",
+          "-"
+        ],
+        [
+          "She is able to drive.",
+          "?"
+        ],
+        [
+          "We will be able to come.",
+          "-"
+        ]
+      ],
+      "answers": [
+        "Should I / you call him?",
+        "He shouldn’t drink coffee at night.",
+        "Is she able to drive?",
+        "We won’t be able to come."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "label": "Grammar · Elementary",
+  "title": "Should and be able to",
+  "minutes": 40,
+  "intro": "Advice with should / shouldn’t and ability with be able to (am / will be / was able to).",
+  "intro_uz": "should = maslahat; be able to = qila olmoq (hozir, kelajakda, o’tmishda).",
+  "message": "Homework · Should and be able to. Do it before the next lesson. Rasmga oling yoki chop eting.",
+  "parts": [
+    {
+      "type": "circle",
+      "title": "Should or shouldn’t?",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "You have a cold. You {should|shouldn’t} stay at home.",
+        "You {shouldn’t|should} talk in the library.",
+        "I’m tired. I {should|shouldn’t} go to bed early.",
+        "Children {shouldn’t|should} watch TV all day.",
+        "It’s her birthday. You {should|shouldn’t} buy her a present.",
+        "You {shouldn’t|should} drink cold water when you are ill."
+      ]
+    },
+    {
+      "type": "match",
+      "title": "Match the problem and the advice",
+      "uz": "Muammo va maslahatni moslang",
+      "items": [
+        [
+          "I’m hungry.",
+          "You should go to bed."
+        ],
+        [
+          "I’m tired.",
+          "You should eat something."
+        ],
+        [
+          "I have toothache.",
+          "You should wear a coat."
+        ],
+        [
+          "I’m cold.",
+          "You should see a dentist."
+        ],
+        [
+          "I want good marks.",
+          "You should study every day."
+        ]
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Write should or shouldn’t + verb",
+      "uz": "should yoki shouldn’t + fe’l yozing",
+      "items": [
+        "My room is dirty. — You ___ (clean) it.",
+        "I eat a lot of fast food. — You ___ (eat) so much.",
+        "I want to learn English. — You ___ (watch) films in English.",
+        "I go to bed at 2 o’clock. — You ___ (go) to bed so late."
+      ]
+    },
+    {
+      "type": "circle",
+      "title": "Choose the right form",
+      "uz": "To’g’risini aylantiring",
+      "items": [
+        "My father {is|are} able to fix cars.",
+        "We {are|is} able to speak English.",
+        "Tomorrow I {will be|was} able to help you.",
+        "Last night I {wasn’t|weren’t} able to sleep.",
+        "They {were|was} able to win the game.",
+        "I hope I {will be able to|will able to} visit you."
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Write the right form of be able to",
+      "uz": "be able to ning to’g’ri shaklini yozing",
+      "items": [
+        "Now I ___ (read) English books.",
+        "Next year my sister ___ (drive) a car.",
+        "Yesterday the shop was closed, so I ___ (not / buy) bread.",
+        "When he was five, he ___ (swim)."
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Put the words in order",
+      "uz": "So’zlarni tartib bilan yozing",
+      "items": [
+        "should / What / I / do / ?",
+        "shouldn’t / You / so fast / drive",
+        "able / I / to / wasn’t / come"
+      ]
+    },
+    {
+      "type": "write",
+      "title": "Write advice for a friend",
+      "uz": "Do’stingizga maslahat yozing",
+      "items": {
+        "prompt": "Your friend wants to learn English fast. Write 3 sentences with should / shouldn’t and 1 with will be able to.",
+        "hint": "Example: You should read every day. You shouldn’t be afraid of mistakes. Then you will be able to…",
+        "lines": 3
+      }
+    }
+  ]
+}
