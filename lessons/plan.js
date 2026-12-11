@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "Should and be able to", focus: "advice: You should rest · shouldn’t · Should I…? · am / will be / was able to",
+      date: "2026-12-10", path: "modals/01/", key: "sh1", group: "Grammar", pri: 1, openNow: true },
     { title: "I was sleeping! (past continuous)", focus: "Beginner · was / were + -ing · wasn’t / weren’t · Were you…? · What were you doing at 8?",
       date: "2026-12-07", path: "beginner/pastcont/", key: "bpcont1", group: "Grammar", for: "b", pri: 1, openNow: true },
     { title: "Sentence Factory", focus: "make sentences with all our grammar (no past tenses) · easy → hard · join sentences · story chain",
