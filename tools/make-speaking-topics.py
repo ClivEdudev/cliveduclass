@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Speaking topics pack for ClivEdu Class: 30 topic cards + ways to play (group and alone) + twist cards.
+Set "pages": 2 in the JSON for the compact 2-page version (all topics on page 1, ways to play + twists on page 2).
     python3 tools/make-speaking-topics.py speaking/01/topics.json   # writes speaking/01/topics.pdf
 """
 import importlib.util, json, os, sys
@@ -137,15 +138,102 @@ def twists_page(c, data, page):
     c.showPage()
 
 
+def topics_compact(c, data, page):
+    """All 30 topics on one page: 3 columns x 10 rows."""
+    bar(c, "Speaking topics · " + data["title"], page)
+    y = H - 20 * mm
+    heading(c, y, "Speaking topics", "1–30 · Gapirish mavzulari")
+    y -= 4 * mm
+    c.setFillColor(colors.HexColor("#FFEFB8")); c.roundRect(14 * mm, y - 8.5 * mm, W - 28 * mm, 8 * mm, 2 * mm, stroke=0, fill=1)
+    c.setFillColor(mh.INK); c.setFont(mh.FB, 8.5); c.drawString(17 * mm, y - 3.8 * mm, data["howto"])
+    c.setFont(mh.F, 7.5); c.setFillColor(mh.SLATE); c.drawString(17 * mm, y - 7 * mm, data["howto_uz"])
+    top = y - 10.5 * mm
+    T = data["topics"]; cols, rows = 3, 10
+    gw = (W - 28 * mm) / cols; gh = (top - 12 * mm) / rows
+    for i, tp in enumerate(T):
+        n = i + 1; k, r = i // rows, i % rows   # read down each column
+        x = 14 * mm + k * gw; yy = top - (r + 1) * gh
+        c.setFillColor(colors.HexColor(TINTS[n % 5])); c.setStrokeColor(colors.white); c.setLineWidth(2)
+        c.roundRect(x + 0.8 * mm, yy + 0.8 * mm, gw - 1.6 * mm, gh - 1.6 * mm, 2.2 * mm, stroke=1, fill=1)
+        c.setFillColor(INKC); c.circle(x + 5 * mm, yy + gh - 5 * mm, 3 * mm, stroke=0, fill=1)
+        c.setFillColor(mh.YEL); c.setFont(mh.FB, 7.5); c.drawCentredString(x + 5 * mm, yy + gh - 6.1 * mm, str(n))
+        c.setFillColor(INKC); c.setFont(mh.FB, 9.2); c.drawString(x + 9.2 * mm, yy + gh - 6.2 * mm, tp["t"])
+        tw = c.stringWidth(tp["t"], mh.FB, 9.2)
+        c.setFont(mh.F, 6.6); c.setFillColor(TEAL)
+        uz = tp["uz"]
+        if c.stringWidth(uz, mh.F, 6.6) + tw + 11 * mm < gw - 3 * mm:
+            c.drawString(x + 9.2 * mm + tw + 1.8 * mm, yy + gh - 6.2 * mm, uz); qy = yy + gh - 10.2 * mm
+        else:
+            c.drawString(x + 9.2 * mm, yy + gh - 9.2 * mm, uz); qy = yy + gh - 12.6 * mm
+        c.setFillColor(INKC)
+        for q in tp["q"]:
+            for j, ln in enumerate(wrap(c, q, mh.F, 7.3, gw - 8 * mm)):
+                c.setFont(mh.F, 7.3); c.drawString(x + 3 * mm, qy, ("• " if j == 0 else "   ") + ln); qy -= 2.95 * mm
+        c.setFont(mh.FB, 6.9); c.setFillColor(colors.HexColor("#E4572E"))
+        ln = wrap(c, "★ " + tp["fun"], mh.FB, 6.9, gw - 6 * mm)[:2]
+        fy = yy + 2.6 * mm + (len(ln) - 1) * 2.8 * mm
+        for l2 in ln: c.drawString(x + 3 * mm, fy, l2); fy -= 2.8 * mm
+    c.showPage()
+
+
+def play_compact(c, data, page):
+    """Ways to play (group + alone) and the twist cards on one page."""
+    bar(c, "Ways to play · " + data["title"], page)
+    y = H - 20 * mm
+    heading(c, y, "Ways to play", "group · alone · twist cards")
+    y -= 4.5 * mm
+    def strip(label, right, fill, txtcol, y):
+        c.setFillColor(fill); c.roundRect(14 * mm, y - 6 * mm, W - 28 * mm, 6 * mm, 1.8 * mm, stroke=0, fill=1)
+        c.setFillColor(txtcol); c.setFont(mh.FB, 9); c.drawString(17 * mm, y - 4.2 * mm, label)
+        c.setFillColor(colors.white); c.setFont(mh.F, 7.5); c.drawRightString(W - 17 * mm, y - 4.2 * mm, right)
+        return y - 7.5 * mm
+    def boxes(items, y, cols, bh, shift):
+        colw = (W - 28 * mm - (cols - 1) * 2.5 * mm) / cols
+        for i, g in enumerate(items):
+            x = 14 * mm + (i % cols) * (colw + 2.5 * mm); yy = y - (i // cols) * (bh + 2 * mm)
+            c.setFillColor(colors.HexColor(TINTS[(i + shift) % 5])); c.roundRect(x, yy - bh, colw, bh, 2.2 * mm, stroke=0, fill=1)
+            c.setFillColor(INKC); c.setFont(mh.FB, 8.8); c.drawString(x + 2.8 * mm, yy - 4.3 * mm, "%d. %s" % (i + 1, g["name"]))
+            c.setFont(mh.F, 6.6); c.setFillColor(TEAL); c.drawRightString(x + colw - 2.8 * mm, yy - 4.3 * mm, g.get("tag", ""))
+            ly = yy - 7.8 * mm; c.setFillColor(INKC)
+            for ln in g["how"]:
+                for l2 in wrap(c, ln, mh.F, 7.2, colw - 5.6 * mm):
+                    c.setFont(mh.F, 7.2); c.drawString(x + 2.8 * mm, ly, l2); ly -= 3 * mm
+        rows = (len(items) + cols - 1) // cols
+        return y - rows * (bh + 2 * mm)
+    y = strip("IN CLASS · WITH A GROUP", "Guruh bilan", mh.INK, mh.YEL, y)
+    y = boxes(data["group"], y, 2, 17 * mm, 0) - 1 * mm
+    y = strip("AT HOME · ALONE", "Uyda, yolg’iz", TEAL, colors.white, y)
+    y = boxes(data["solo"], y, 3, 17 * mm, 2) - 1 * mm
+    y = strip("TWIST CARDS · cut out: take a topic AND a twist, do both!", "Qirqib oling", colors.HexColor("#E4572E"), colors.white, y)
+    tw = data["twists"]; cols = 5; rows = (len(tw) + cols - 1) // cols
+    gw = (W - 28 * mm) / cols; gh = min((y - 12 * mm) / rows, 30 * mm)
+    c.setDash(3, 2)
+    for i, t in enumerate(tw):
+        r, k = i // cols, i % cols
+        x = 14 * mm + k * gw; yy = y - (r + 1) * gh
+        c.setStrokeColor(colors.HexColor("#9AA7B5")); c.setLineWidth(0.7); c.setFillColor(colors.white)
+        c.rect(x + 0.6 * mm, yy + 0.6 * mm, gw - 1.2 * mm, gh - 1.2 * mm, stroke=1, fill=1)
+        c.setFillColor(colors.HexColor("#E4572E")); c.setFont(mh.FB, 6.5); c.drawString(x + 2.5 * mm, yy + gh - 4.5 * mm, "TWIST %d" % (i + 1))
+        ly = yy + gh - 8.3 * mm; c.setFillColor(INKC)
+        for ln in wrap(c, t["t"], mh.FB, 8, gw - 5 * mm): c.setFont(mh.FB, 8); c.drawString(x + 2.5 * mm, ly, ln); ly -= 3.4 * mm
+        c.setFont(mh.F, 6.3); c.setFillColor(TEAL)
+        for ln in wrap(c, t["uz"], mh.F, 6.3, gw - 5 * mm): c.drawString(x + 2.5 * mm, ly - 0.5 * mm, ln); ly -= 2.7 * mm
+    c.setDash()
+    c.showPage()
+
+
 def main(src):
     data = json.load(open(src, encoding="utf-8"))
     out = os.path.join(os.path.dirname(src), "topics.pdf")
     c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle("Speaking topics · " + data["title"]); c.setAuthor("Imonqulov Baxriddin")
-    T = data["topics"]; page = 1
-    for s in range(0, len(T), 15):
-        topic_page(c, data, T[s:s + 15], s, page); page += 1
-    modes_page(c, data, page); page += 1
-    twists_page(c, data, page)
+    if data.get("pages") == 2:   # everything on 2 pages: topics, then ways to play + twist cards
+        topics_compact(c, data, 1); play_compact(c, data, 2)
+    else:
+        T = data["topics"]; page = 1
+        for s in range(0, len(T), 15):
+            topic_page(c, data, T[s:s + 15], s, page); page += 1
+        modes_page(c, data, page); page += 1
+        twists_page(c, data, page)
     c.save(); print("topics:", out)
 
 

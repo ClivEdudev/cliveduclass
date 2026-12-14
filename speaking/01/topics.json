@@ -7,10 +7,10 @@
       "t": "My family",
       "uz": "Oilam",
       "q": [
-        "Who is the funniest person in your family? Why?",
-        "What do you do together at the weekend?"
+        "Who is the funniest in your family? Why?",
+        "What do you do together at weekends?"
       ],
-      "fun": "Describe one person — the group guesses who!"
+      "fun": "Describe one person — the group guesses!"
     },
     {
       "t": "My best friend",
@@ -451,5 +451,6 @@
       "t": "Talk for 30 seconds with your eyes closed.",
       "uz": "Ko’zingizni yumib 30 soniya gapiring."
     }
-  ]
+  ],
+  "pages": 2
 }
