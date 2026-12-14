@@ -1,0 +1,73 @@
+{
+  "label": "Speaking · Elementary",
+  "title": "Let’s talk!",
+  "rule": "Answer + reason + example: “Yes, I do, because it’s tasty. I drink it every morning.”   Keep talking: Really? Why? What about you? I think… I agree. / I don’t agree.",
+  "rule_uz": "Bir so’z bilan javob bermang! Sabab va misol qo’shing. Suhbatni savol bilan davom ettiring.",
+  "parts": [
+    {
+      "type": "match",
+      "title": "Match the phrase and its use",
+      "uz": "Ibora va uning vazifasini moslang",
+      "items": [
+        [
+          "Really?",
+          "ask back"
+        ],
+        [
+          "Why?",
+          "show interest"
+        ],
+        [
+          "What about you?",
+          "ask for more"
+        ],
+        [
+          "I think…",
+          "need time"
+        ],
+        [
+          "Let me think…",
+          "give your opinion"
+        ]
+      ],
+      "answers": [
+        "show interest",
+        "ask for more",
+        "ask back",
+        "give your opinion",
+        "need time"
+      ]
+    },
+    {
+      "type": "survey",
+      "title": "Find someone who…",
+      "uz": "Shunday odamni toping…",
+      "how": "Walk around and ask. Write the name and ask one more question (Why? When? Where?).",
+      "items": [
+        "…can swim. (Can you swim?)",
+        "…has a brother. (Do you have…?)",
+        "…watched a film yesterday.",
+        "…will travel next summer.",
+        "…doesn’t like tea.",
+        "…gets up before 6 o’clock."
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Make it longer",
+      "uz": "Javobni uzaytiring: sabab va misol qo’shing",
+      "items": [
+        "Do you like winter? — Yes, I do, because ___",
+        "Where do you live? — I live in ___. It’s ___",
+        "Can you cook? — ___, but ___",
+        "What did you do yesterday? — Yesterday I ___ and ___"
+      ],
+      "answers": [
+        "any good answer",
+        "any good answer",
+        "any good answer",
+        "any good answer"
+      ]
+    }
+  ]
+}

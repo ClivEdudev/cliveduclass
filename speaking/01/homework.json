@@ -1,0 +1,67 @@
+{
+  "label": "Speaking · Elementary",
+  "title": "Let’s talk!",
+  "minutes": 30,
+  "intro": "Practise speaking at home: long answers, opinions and a voice message.",
+  "intro_uz": "Uyda gapirishni mashq qiling: uzun javoblar, fikr va ovozli xabar.",
+  "message": "Homework · Let’s talk! Write the answers and send a 1-minute voice message to the teacher. Rasmga oling yoki chop eting.",
+  "parts": [
+    {
+      "type": "match",
+      "title": "Match the question and the best answer",
+      "uz": "Savol va eng yaxshi javobni moslang",
+      "items": [
+        [
+          "What’s the matter?",
+          "I prefer tea, because it’s healthy."
+        ],
+        [
+          "Tea or coffee?",
+          "I have a headache."
+        ],
+        [
+          "How much are the apples?",
+          "Sure! What time?"
+        ],
+        [
+          "Would you like to come to my party?",
+          "They are 15,000 sum a kilo."
+        ],
+        [
+          "Where is the bank?",
+          "It’s next to the post office."
+        ]
+      ]
+    },
+    {
+      "type": "write",
+      "title": "Answer with 2–3 sentences",
+      "uz": "2–3 gap bilan javob bering",
+      "items": {
+        "prompt": "1) What do you do at the weekend?  2) What is your favourite food? Why?  3) What will you do next summer?",
+        "hint": "Remember: answer + reason + example.",
+        "lines": 3
+      }
+    },
+    {
+      "type": "write",
+      "title": "Agree or disagree?",
+      "uz": "Qo’shilasizmi yoki yo’q?",
+      "items": {
+        "prompt": "“Children shouldn’t have phones.” Write your opinion: I agree / I don’t agree, because…",
+        "hint": "Use: I think… / In my opinion… / because… / for example…",
+        "lines": 2
+      }
+    },
+    {
+      "type": "write",
+      "title": "Voice message",
+      "uz": "Ovozli xabar",
+      "items": {
+        "prompt": "Record a 1-minute voice message about “My family” or “My town” and send it to the teacher in Telegram. Write 3 key words here first.",
+        "hint": "Don’t read! Just look at your key words and talk.",
+        "lines": 1
+      }
+    }
+  ]
+}
