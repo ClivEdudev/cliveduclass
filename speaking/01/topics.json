@@ -1,0 +1,455 @@
+{
+  "title": "Let’s talk!",
+  "howto": "Pick a number from 1 to 30, or the teacher picks one. Use the questions to help you.",
+  "howto_uz": "1 dan 30 gacha raqam tanlang. Savollar yordam beradi. ★ = qiziqarli topshiriq.",
+  "topics": [
+    {
+      "t": "My family",
+      "uz": "Oilam",
+      "q": [
+        "Who is the funniest person in your family? Why?",
+        "What do you do together at the weekend?"
+      ],
+      "fun": "Describe one person — the group guesses who!"
+    },
+    {
+      "t": "My best friend",
+      "uz": "Eng yaqin do’stim",
+      "q": [
+        "How did you meet?",
+        "What do you do together?"
+      ],
+      "fun": "Say 3 adjectives about your friend."
+    },
+    {
+      "t": "My town",
+      "uz": "Shahrim",
+      "q": [
+        "What is the best place in your town?",
+        "What should tourists see there?"
+      ],
+      "fun": "Be a tour guide: “Welcome to…!”"
+    },
+    {
+      "t": "My dream house",
+      "uz": "Orzuimdagi uy",
+      "q": [
+        "Where is it? How many rooms are there?",
+        "What is there in your room?"
+      ],
+      "fun": "Draw it in the air while you talk!"
+    },
+    {
+      "t": "Food I love and hate",
+      "uz": "Sevimli va yoqmaydigan taom",
+      "q": [
+        "What can’t you live without?",
+        "What food do you never eat?"
+      ],
+      "fun": "Say it like a TV chef!"
+    },
+    {
+      "t": "My perfect weekend",
+      "uz": "Ideal dam olish kunim",
+      "q": [
+        "What time do you get up?",
+        "Where do you go and with who?"
+      ],
+      "fun": "Use first, then, after that, finally."
+    },
+    {
+      "t": "My phone",
+      "uz": "Telefonim",
+      "q": [
+        "How many hours a day do you use it?",
+        "What are your top 3 apps?"
+      ],
+      "fun": "Could you live 1 week without it?"
+    },
+    {
+      "t": "School days",
+      "uz": "Maktab yillarim",
+      "q": [
+        "What was your favourite subject? Why?",
+        "Who was your best teacher?"
+      ],
+      "fun": "Tell one funny school story."
+    },
+    {
+      "t": "My dream job",
+      "uz": "Orzuimdagi kasb",
+      "q": [
+        "What will you do every day?",
+        "What should you study for it?"
+      ],
+      "fun": "The group asks you 3 interview questions."
+    },
+    {
+      "t": "Holidays in Uzbekistan",
+      "uz": "O’zbekistondagi bayramlar",
+      "q": [
+        "What do people do on Navruz?",
+        "What food do you cook?"
+      ],
+      "fun": "Explain it to a foreign friend."
+    },
+    {
+      "t": "My best trip",
+      "uz": "Eng yaxshi sayohatim",
+      "q": [
+        "Where did you go? Who with?",
+        "What did you see and eat?"
+      ],
+      "fun": "The group must ask 3 “Why?” questions."
+    },
+    {
+      "t": "Animals",
+      "uz": "Hayvonlar",
+      "q": [
+        "Do you have a pet? Would you like one?",
+        "What is the best animal? Why?"
+      ],
+      "fun": "Be an animal — talk about your day!"
+    },
+    {
+      "t": "Sport and games",
+      "uz": "Sport va o’yinlar",
+      "q": [
+        "What sport can you play?",
+        "Who is your favourite player?"
+      ],
+      "fun": "Commentate a match like on TV!"
+    },
+    {
+      "t": "Music",
+      "uz": "Musiqa",
+      "q": [
+        "What music do you listen to? When?",
+        "Can you play an instrument?"
+      ],
+      "fun": "Hum a song — the group guesses it!"
+    },
+    {
+      "t": "Films and cartoons",
+      "uz": "Filmlar va multfilmlar",
+      "q": [
+        "What is the best film you know? Why?",
+        "Who is your favourite hero?"
+      ],
+      "fun": "Tell the story without saying the name!"
+    },
+    {
+      "t": "Shopping",
+      "uz": "Xarid",
+      "q": [
+        "Bazaar or supermarket? Why?",
+        "What did you buy last week?"
+      ],
+      "fun": "Sell something in the room to the group!"
+    },
+    {
+      "t": "Weather and seasons",
+      "uz": "Ob-havo va fasllar",
+      "q": [
+        "What is your favourite season? Why?",
+        "What do you do when it rains?"
+      ],
+      "fun": "Be a weather reporter for tomorrow."
+    },
+    {
+      "t": "My morning",
+      "uz": "Ertalabim",
+      "q": [
+        "What time do you get up?",
+        "What do you always / never do in the morning?"
+      ],
+      "fun": "Mime it first — then say it!"
+    },
+    {
+      "t": "A healthy life",
+      "uz": "Sog’lom turmush",
+      "q": [
+        "What should people eat?",
+        "What shouldn’t people do?"
+      ],
+      "fun": "Give 5 tips in 30 seconds!"
+    },
+    {
+      "t": "Money",
+      "uz": "Pul",
+      "q": [
+        "Do you save or spend your money?",
+        "What will you buy with 1,000 dollars?"
+      ],
+      "fun": "Convince the group to give you money!"
+    },
+    {
+      "t": "A day without the internet",
+      "uz": "Internetsiz bir kun",
+      "q": [
+        "What will you do all day?",
+        "Will it be good or bad? Why?"
+      ],
+      "fun": "The group says “Really?” after every sentence."
+    },
+    {
+      "t": "A superpower",
+      "uz": "Supersila",
+      "q": [
+        "What superpower do you want?",
+        "What will you be able to do?"
+      ],
+      "fun": "Show your superpower in a pose!"
+    },
+    {
+      "t": "Me in 10 years",
+      "uz": "10 yildan keyin men",
+      "q": [
+        "Where will you live and work?",
+        "What will you be able to do?"
+      ],
+      "fun": "Talk like you are in the year 2036."
+    },
+    {
+      "t": "The best gift",
+      "uz": "Eng yaxshi sovg’a",
+      "q": [
+        "What was the best gift you got?",
+        "What gift should I buy for my mum?"
+      ],
+      "fun": "The group guesses the gift with yes/no questions."
+    },
+    {
+      "t": "My hero",
+      "uz": "Mening qahramonim",
+      "q": [
+        "Who is your hero? Why?",
+        "What can he or she do?"
+      ],
+      "fun": "Don’t say the name — the group guesses!"
+    },
+    {
+      "t": "Robots and the future",
+      "uz": "Robotlar va kelajak",
+      "q": [
+        "Will robots do all our jobs?",
+        "What should robots never do?"
+      ],
+      "fun": "Talk like a robot! Beep."
+    },
+    {
+      "t": "A funny or scary story",
+      "uz": "Kulgili yoki qo’rqinchli voqea",
+      "q": [
+        "Where were you? What were you doing?",
+        "What happened then?"
+      ],
+      "fun": "Use a scary or funny voice!"
+    },
+    {
+      "t": "Learning English",
+      "uz": "Ingliz tilini o’rganish",
+      "q": [
+        "Why do you learn English?",
+        "What is easy and what is difficult?"
+      ],
+      "fun": "Give the group your 3 best tips."
+    },
+    {
+      "t": "How to cook plov",
+      "uz": "Palov qanday pishiriladi",
+      "q": [
+        "What do you need? How much?",
+        "What do you do first, then…?"
+      ],
+      "fun": "Cook it in the air — like a show!"
+    },
+    {
+      "t": "Uzbekistan for tourists",
+      "uz": "Sayyohlar uchun O’zbekiston",
+      "q": [
+        "What cities should tourists visit?",
+        "What should they eat and buy?"
+      ],
+      "fun": "Make a 30-second advert!"
+    }
+  ],
+  "group": [
+    {
+      "name": "Topic roulette",
+      "tag": "whole class",
+      "how": [
+        "The teacher says a number (or a student rolls dice). That student talks for 30–60 seconds.",
+        "The next student must ask one question about it."
+      ]
+    },
+    {
+      "name": "Hot seat",
+      "tag": "teams",
+      "how": [
+        "One student sits on the “hot seat” with a topic.",
+        "The team asks as many questions as they can in 2 minutes. No one-word answers!"
+      ]
+    },
+    {
+      "name": "Speed chat",
+      "tag": "pairs",
+      "how": [
+        "Two lines face each other. Talk about a topic for 2 minutes.",
+        "Bell! One line moves to the next partner. New partner, new topic."
+      ]
+    },
+    {
+      "name": "Just a minute",
+      "tag": "teams · points",
+      "how": [
+        "Talk for 1 minute with no long stops, no Uzbek and no repeating.",
+        "Another team can shout “Stop!” at a mistake and take the topic."
+      ]
+    },
+    {
+      "name": "Talk show",
+      "tag": "groups of 3",
+      "how": [
+        "One host, one or two famous guests. The host asks about the topic.",
+        "The class claps and asks one question at the end."
+      ]
+    },
+    {
+      "name": "Debate duel",
+      "tag": "2 teams",
+      "how": [
+        "Take topics 7, 19, 20 or 26. Team A agrees, team B disagrees.",
+        "Each student says one reason with “because…”. The class votes."
+      ]
+    },
+    {
+      "name": "Story relay",
+      "tag": "groups",
+      "how": [
+        "Take topic 27. Each student adds one sentence to the story.",
+        "Use a twist card in the middle — the story must change!"
+      ]
+    },
+    {
+      "name": "Topic bingo",
+      "tag": "whole class",
+      "how": [
+        "Students write 9 topic numbers in a 3×3 grid.",
+        "Talk about a number to cross it out. Three in a line = “Bingo!”"
+      ]
+    }
+  ],
+  "solo": [
+    {
+      "name": "Voice diary",
+      "tag": "every day",
+      "how": [
+        "Every evening record a 1-minute voice message about one topic.",
+        "Send it to the teacher in Telegram on Fridays."
+      ]
+    },
+    {
+      "name": "1-2-3 challenge",
+      "tag": "timer",
+      "how": [
+        "Talk about the same topic for 1 minute, then 2 minutes, then 3 minutes.",
+        "Every time, add new ideas!"
+      ]
+    },
+    {
+      "name": "Record and listen",
+      "tag": "phone",
+      "how": [
+        "Record yourself. Listen and count the “umm…” stops.",
+        "Record again. Can you beat your score?"
+      ]
+    },
+    {
+      "name": "Mirror talk",
+      "tag": "anywhere",
+      "how": [
+        "Talk to the mirror for 2 minutes. Smile and use your hands.",
+        "Ask yourself questions: Really? Why?"
+      ]
+    },
+    {
+      "name": "Topic of the day",
+      "tag": "30 days",
+      "how": [
+        "One topic a day: topic 1 on day 1… topic 30 on day 30.",
+        "Tick the topic when you finish it."
+      ]
+    },
+    {
+      "name": "Teach a tourist",
+      "tag": "video",
+      "how": [
+        "Make a short video: explain topic 10, 29 or 30 to a tourist.",
+        "Show the class next lesson!"
+      ]
+    }
+  ],
+  "twists": [
+    {
+      "t": "Talk like a TV news reporter.",
+      "uz": "Televizor muxbiri kabi gapiring."
+    },
+    {
+      "t": "Whisper — it’s a secret!",
+      "uz": "Shivirlab gapiring — bu sir!"
+    },
+    {
+      "t": "Use “because” 3 times.",
+      "uz": "“because” so’zini 3 marta ishlating."
+    },
+    {
+      "t": "Start every sentence with a different word.",
+      "uz": "Har bir gapni boshqa so’z bilan boshlang."
+    },
+    {
+      "t": "Say one lie — the group finds it!",
+      "uz": "Bitta yolg’on ayting — guruh topsin!"
+    },
+    {
+      "t": "Talk very slowly… like a robot.",
+      "uz": "Robotdek sekin gapiring."
+    },
+    {
+      "t": "Use should, can and will.",
+      "uz": "should, can va will ishlating."
+    },
+    {
+      "t": "Ask the group 2 questions at the end.",
+      "uz": "Oxirida guruhga 2 ta savol bering."
+    },
+    {
+      "t": "No “I”! Don’t start with I.",
+      "uz": "“I” bilan boshlamang!"
+    },
+    {
+      "t": "Talk like you are very, very happy!",
+      "uz": "Juda xursanddek gapiring!"
+    },
+    {
+      "t": "Talk like you are very sad.",
+      "uz": "Juda xafadek gapiring."
+    },
+    {
+      "t": "Your partner says “Really?” — you must say more!",
+      "uz": "“Really?” desa — ko’proq gapiring!"
+    },
+    {
+      "t": "Use 5 adjectives.",
+      "uz": "5 ta sifat ishlating."
+    },
+    {
+      "t": "Say a number in every sentence.",
+      "uz": "Har bir gapda raqam ayting."
+    },
+    {
+      "t": "Talk for 30 seconds with your eyes closed.",
+      "uz": "Ko’zingizni yumib 30 soniya gapiring."
+    }
+  ]
+}
