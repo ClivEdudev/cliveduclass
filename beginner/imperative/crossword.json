@@ -1,0 +1,17 @@
+{
+  "label": "Beginner · Extra lesson",
+  "title": "Sit down! I have to go! · Words",
+  "landscape": true,
+  "intro": "Translate the Uzbek word into English. Write it in the boxes.",
+  "intro_uz": "O’zbekcha so’zni ingliz tiliga tarjima qiling va kataklarga yozing.",
+  "words": [
+    ["SIT", "o’tirmoq"], ["STAND", "turmoq"], ["OPEN", "ochmoq"], ["CLOSE", "yopmoq"],
+    ["LOOK", "qaramoq"], ["LISTEN", "tinglamoq"], ["COME", "kelmoq"], ["QUIET", "jim, tinch"],
+    ["GO", "bormoq"], ["WORK", "ishlamoq"], ["HELP", "yordam bermoq"], ["WASH", "yuvmoq"],
+    ["RUN", "yugurmoq"], ["TALK", "gaplashmoq"], ["SLEEP", "uxlamoq"], ["EAT", "yemoq"],
+    ["READ", "o’qimoq"], ["WRITE", "yozmoq"], ["COOK", "ovqat pishirmoq"], ["DOOR", "eshik"],
+    ["WINDOW", "deraza"], ["BOOK", "kitob"], ["BOARD", "doska"], ["NAME", "ism"],
+    ["SCHOOL", "maktab"], ["CAR", "mashina"], ["MOTHER", "ona"], ["FATHER", "ota"],
+    ["SUNDAY", "yakshanba"], ["PLEASE", "iltimos"]
+  ]
+}
