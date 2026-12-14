@@ -74,6 +74,8 @@ window.PLAN = {
   },
   /* One-off lessons that sit outside the weekly plan (for: "b" = Beginner group only; the others are Elementary) */
   extras: [
+    { title: "Let’s talk!", focus: "speaking · long answers · Really? Why? What about you? · role-plays · Just a minute · Agree or disagree",
+      date: "2026-12-14", path: "speaking/01/", key: "sp1", group: "Speaking", pri: 1 },
     { title: "Should and be able to", focus: "advice: You should rest · shouldn’t · Should I…? · am / will be / was able to",
       date: "2026-12-10", path: "modals/01/", key: "sh1", group: "Grammar", pri: 1, openNow: true },
     { title: "I was sleeping! (past continuous)", focus: "Beginner · was / were + -ing · wasn’t / weren’t · Were you…? · What were you doing at 8?",
