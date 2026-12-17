@@ -706,6 +706,82 @@
         "nouns (sit): ball, teacher, book, car",
         "adjectives (clap): happy, cold, big, tired"
       ]
+    ],
+    [
+      "Mime it! (show one secret word to the student)",
+      [
+        "1. hungry",
+        "2. boil",
+        "3. sneeze",
+        "4. tired",
+        "5. headache",
+        "6. delicious",
+        "7. spicy",
+        "8. recover",
+        "9. apple"
+      ]
+    ],
+    [
+      "Four corners (say the word, students run)",
+      [
+        "ticket → Travel",
+        "forest → Nature",
+        "kitchen → Home",
+        "boil → Food",
+        "luggage → Travel",
+        "cloudy → Nature",
+        "neighbour → Home",
+        "ingredient → Food",
+        "abroad → Travel",
+        "pollution → Nature",
+        "furniture → Home",
+        "apple → Food"
+      ]
+    ],
+    [
+      "Simon says (read aloud)",
+      [
+        "Simon says: touch a screen!",
+        "Simon says: show me a pencil!",
+        "Simon says: jump if you hear a verb: win, ball, delete…",
+        "Simon says: be angry! Be proud! Be nervous!",
+        "Simon says: kick an invisible ball!",
+        "Charge your phone! (no Simon)"
+      ]
+    ],
+    [
+      "Prepositions with your body (read aloud)",
+      [
+        "Stand behind your chair.",
+        "Stand between two friends.",
+        "Put your hand under the desk.",
+        "Stand opposite your partner."
+      ]
+    ],
+    [
+      "Stop the bus! letters",
+      [
+        "Round 1: B",
+        "Round 2: S",
+        "Round 3: C",
+        "Round 4: P",
+        "Round 5: H",
+        "Round 6: F"
+      ]
+    ],
+    [
+      "Hot seat words (write on the board)",
+      [
+        "1. salary",
+        "2. competition",
+        "3. comfortable",
+        "4. password",
+        "5. neighbour",
+        "6. proud",
+        "7. borrow",
+        "8. discount",
+        "9. luggage"
+      ]
     ]
   ],
   "test_pages": 1

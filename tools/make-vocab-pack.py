@@ -239,20 +239,23 @@ def homework(c, data, words):
 
 def key_extras(c, data, words, page):
     bar(c, "Teacher key · Word Power · games", page)
-    y = head(c, "Teacher key", "answers for the written races")
+    y = head(c, "Teacher key", "answers and teacher words for the games")
     y -= 6 * mm
-    X = data["games"]
-    for title, items in X:
+    colw = (W - 28 * mm) / 2
+    for title, items in data["games"]:
+        wide = any(c.stringWidth(it, mh.F, 9) > colw - 4 * mm for it in items)
+        need = 9.5 * mm + (len(items) if wide else (len(items) + 1) // 2) * 5 * mm
+        if y - need < 16 * mm:
+            c.showPage(); page += 1; bar(c, "Teacher key · Word Power · games", page); y = H - 17 * mm
         c.setFillColor(INKC); c.roundRect(14 * mm, y - 6 * mm, W - 28 * mm, 6 * mm, 1.8 * mm, stroke=0, fill=1)
         c.setFillColor(mh.YEL); c.setFont(mh.FB, 9.5); c.drawString(17 * mm, y - 4.2 * mm, title)
-        y -= 9.5 * mm
-        colw = (W - 28 * mm) / 2
+        y -= 10 * mm
         for j, it in enumerate(items):
-            x = 16 * mm + (j % 2) * colw
-            c.setFillColor(INKC); c.setFont(mh.F, 9.5); c.drawString(x, y, it)
-            if j % 2: y -= 5.2 * mm
-        if len(items) % 2: y -= 5.2 * mm
-        y -= 3 * mm
+            x = 16 * mm + (0 if wide else (j % 2) * colw)
+            c.setFillColor(INKC); c.setFont(mh.F, 9); c.drawString(x, y, it)
+            if wide or j % 2: y -= 5 * mm
+        if not wide and len(items) % 2: y -= 5 * mm
+        y -= 2.5 * mm
     c.showPage()
 
 
