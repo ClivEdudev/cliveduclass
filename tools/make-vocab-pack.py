@@ -91,6 +91,57 @@ SECT = {"A": ("A  Choose the right meaning", "To’g’ri ma’noni tanlang"),
         "C": ("C  Opposites and kinds of words", "Zid ma’noli so’zlar va so’z turkumlari")}
 
 
+def test_one_page(c, qs, key=False):
+    """All 30 questions on one A4 page, in two columns."""
+    bar(c, ("Answer key · " if key else "Class test · ") + "Word Power · Vocabulary day", 1)
+    y = head(c, "Answer key" if key else "Class test", "Word Power · Vocabulary day · 30 questions", H - 19 * mm)
+    y -= 6.5 * mm; c.setFont(mh.F, 9); c.setFillColor(mh.INK)
+    c.drawString(14 * mm, y, "Name: ______________________        Date: ____________        Score: ____ / 30")
+    y = note(c, y - 2.5 * mm, "Circle a, b or c.  ★ easy · ★★ medium · ★★★ hard.  Beginners: do the ★ questions first!",
+             "To’g’ri javobni aylantiring. Boshlang’ichlar: avval ★ savollarni bajaring.") + 2 * mm
+    top = y; gap = 5 * mm
+    colw = (W - 28 * mm - gap) / 2
+    x0 = 14 * mm; col = 0; sec = None
+    QF, OF, K = 9.6, 8.7, 1.22   # fonts and spacing (sized to fill the page)
+    def needh(i):
+        s_, lvl_, q_, opts_, a_ = qs[i]
+        labs_ = ["abc"[j] + ") " + o for j, o in enumerate(opts_)]
+        inl = sum(c.stringWidth(l, mh.F, OF) for l in labs_) + 12 * mm < colw - 7 * mm
+        return ((8.2 * mm if inl else 4.6 * mm + 3 * 3.35 * mm + 1.4 * mm) * K) + ((7 * mm) if i == 0 or qs[i - 1][0] != s_ else 0)
+    total = sum(needh(i) for i in range(len(qs))); acc = 0
+    for n, (s, lvl, q, opts, ans) in enumerate(qs, 1):
+        labs = ["abc"[j] + ") " + o for j, o in enumerate(opts)]
+        inline = sum(c.stringWidth(l, mh.F, OF) for l in labs) + 12 * mm < colw - 7 * mm
+        need = needh(n - 1); acc += need
+        if col == 0 and (acc > total / 2 + need / 2 or y - need < 13 * mm):
+            col = 1; x0 = 14 * mm + colw + gap; y = top
+        if s != sec:
+            sec = s
+            c.setFillColor(INKC); c.roundRect(x0, y - 5 * mm, colw, 5 * mm, 1.5 * mm, stroke=0, fill=1)
+            c.setFillColor(mh.YEL); c.setFont(mh.FB, 8.2); c.drawString(x0 + 2.2 * mm, y - 3.5 * mm, SECT[s][0])
+            y -= 7 * mm
+        c.setFillColor(colors.HexColor(TINTS[n % 5])); c.circle(x0 + 2.6 * mm, y - 1.1 * mm, 2.6 * mm, stroke=0, fill=1)
+        c.setFillColor(INKC); c.setFont(mh.FB, 7.5); c.drawCentredString(x0 + 2.6 * mm, y - 2.1 * mm, str(n))
+        c.setFont(mh.F, QF); c.drawString(x0 + 6.8 * mm, y - 2.3 * mm, q)
+        c.setFillColor(colors.HexColor("#D4A017")); c.setFont(mh.FB, 7.5); c.drawRightString(x0 + colw, y - 2.1 * mm, stars(lvl))
+        ox = x0 + 6.8 * mm; oy = y - 6.1 * mm * K
+        for j, lab in enumerate(labs):
+            if not inline: ox = x0 + 6.8 * mm; oy = y - (5.9 * mm + j * 3.35 * mm) * K
+            right = key and j == ans
+            font = mh.FB if right else mh.F
+            f_ = OF
+            while not inline and c.stringWidth(lab, font, f_) > colw - 9 * mm and f_ > 6.4: f_ -= 0.1
+            w_ = c.stringWidth(lab, font, f_)
+            if right:
+                c.setStrokeColor(TEAL); c.setLineWidth(0.8)
+                c.roundRect(ox - 1 * mm, oy - 1.1 * mm, w_ + 2 * mm, 3.9 * mm, 1.8 * mm, stroke=1, fill=0)
+            c.setFillColor(TEAL if right else INKC); c.setFont(font, f_); c.drawString(ox, oy, lab)
+            if inline: ox += w_ + 6 * mm
+        y -= (8.2 * mm if inline else 4.6 * mm + 3 * 3.35 * mm + 1.4 * mm) * K
+    if y < 12 * mm: print("WARNING: test overflows the page")
+    c.showPage()
+
+
 def test_pages(c, qs, key=False):
     page = 1
     def new_page(first):
@@ -212,8 +263,9 @@ def main(src):
     qs = build_questions(words, random.Random(7))
     for name, key in (("test.pdf", False), ("test-key.pdf", True)):
         c = canvas.Canvas(os.path.join(d, name), pagesize=(W, H)); c.setTitle(("Answer key · " if key else "Class test · ") + data["title"]); c.setAuthor("Imonqulov Baxriddin")
-        test_pages(c, qs, key)
-        if key and data.get("games"): key_extras(c, data, words, 3)
+        if data.get("test_pages") == 1: test_one_page(c, qs, key)
+        else: test_pages(c, qs, key)
+        if key and data.get("games"): key_extras(c, data, words, 2 if data.get("test_pages") == 1 else 3)
         c.save()
     c = canvas.Canvas(os.path.join(d, "homework.pdf"), pagesize=(W, H)); c.setTitle("Homework · " + data["title"] + " · My word list"); c.setAuthor("Imonqulov Baxriddin")
     pages = homework(c, data, words); c.save()
