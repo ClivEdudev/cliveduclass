@@ -1,0 +1,711 @@
+{
+  "title": "Word Power",
+  "fields": [
+    {
+      "name": "Food and drink",
+      "words": [
+        [
+          "apple",
+          "noun",
+          1,
+          "a round red or green fruit",
+          "olma",
+          "I eat an apple every day."
+        ],
+        [
+          "hungry",
+          "adjective",
+          1,
+          "wanting to eat",
+          "och",
+          "I’m hungry. Let’s eat!"
+        ],
+        [
+          "delicious",
+          "adjective",
+          2,
+          "very tasty",
+          "mazali",
+          "Mum’s plov is delicious."
+        ],
+        [
+          "boil",
+          "verb",
+          2,
+          "to cook in very hot water",
+          "qaynatmoq",
+          "Boil the eggs for 10 minutes."
+        ],
+        [
+          "ingredient",
+          "noun",
+          3,
+          "one of the things you use to make a dish",
+          "masalliq",
+          "Rice is the main ingredient of plov."
+        ],
+        [
+          "spicy",
+          "adjective",
+          3,
+          "hot in your mouth, with a lot of pepper",
+          "achchiq (ziravorli)",
+          "This soup is too spicy for me."
+        ]
+      ]
+    },
+    {
+      "name": "Body and health",
+      "words": [
+        [
+          "hand",
+          "noun",
+          1,
+          "the part of your body at the end of your arm",
+          "qo’l (kaft)",
+          "Wash your hands before lunch."
+        ],
+        [
+          "tired",
+          "adjective",
+          1,
+          "wanting to rest or sleep",
+          "charchagan",
+          "I’m tired after work."
+        ],
+        [
+          "headache",
+          "noun",
+          2,
+          "a pain in your head",
+          "bosh og’rig’i",
+          "I have a headache."
+        ],
+        [
+          "healthy",
+          "adjective",
+          2,
+          "well, not ill; good for your body",
+          "sog’lom",
+          "Fruit is healthy."
+        ],
+        [
+          "sneeze",
+          "verb",
+          3,
+          "air comes out of your nose suddenly — “Achoo!”",
+          "aksirmoq",
+          "Dust makes me sneeze."
+        ],
+        [
+          "recover",
+          "verb",
+          3,
+          "to get well again after you are ill",
+          "tuzalmoq",
+          "He recovered in a week."
+        ]
+      ]
+    },
+    {
+      "name": "Home",
+      "words": [
+        [
+          "kitchen",
+          "noun",
+          1,
+          "the room where you cook",
+          "oshxona",
+          "Mum is in the kitchen."
+        ],
+        [
+          "clean",
+          "verb",
+          1,
+          "to make something not dirty",
+          "tozalamoq",
+          "I clean my room on Sundays."
+        ],
+        [
+          "neighbour",
+          "noun",
+          2,
+          "a person who lives next to you",
+          "qo’shni",
+          "Our neighbour is very kind."
+        ],
+        [
+          "upstairs",
+          "adverb",
+          2,
+          "on or to a higher floor",
+          "yuqori qavatda / yuqoriga",
+          "My bedroom is upstairs."
+        ],
+        [
+          "furniture",
+          "noun",
+          3,
+          "tables, chairs, beds and sofas",
+          "mebel",
+          "We need new furniture."
+        ],
+        [
+          "comfortable",
+          "adjective",
+          3,
+          "nice and soft; you feel good in it",
+          "qulay",
+          "This sofa is comfortable."
+        ]
+      ]
+    },
+    {
+      "name": "Jobs and work",
+      "words": [
+        [
+          "doctor",
+          "noun",
+          1,
+          "a person who helps ill people",
+          "shifokor",
+          "The doctor said I should rest."
+        ],
+        [
+          "early",
+          "adverb",
+          1,
+          "before the usual time",
+          "erta",
+          "I get up early."
+        ],
+        [
+          "busy",
+          "adjective",
+          2,
+          "having a lot of things to do",
+          "band",
+          "Dad is very busy today."
+        ],
+        [
+          "manager",
+          "noun",
+          2,
+          "a person who controls a team or a shop",
+          "rahbar, menejer",
+          "The manager is in a meeting."
+        ],
+        [
+          "salary",
+          "noun",
+          3,
+          "money you get every month for your work",
+          "maosh",
+          "Her salary is good."
+        ],
+        [
+          "hire",
+          "verb",
+          3,
+          "to give someone a job",
+          "ishga olmoq",
+          "The cafe will hire two waiters."
+        ]
+      ]
+    },
+    {
+      "name": "Travel and transport",
+      "words": [
+        [
+          "ticket",
+          "noun",
+          1,
+          "a paper or code you need to get on a bus, train or plane",
+          "chipta",
+          "Two tickets to Tashkent, please."
+        ],
+        [
+          "fast",
+          "adjective",
+          1,
+          "quick, not slow",
+          "tez",
+          "The train is very fast."
+        ],
+        [
+          "arrive",
+          "verb",
+          2,
+          "to get to a place",
+          "yetib kelmoq",
+          "We arrived at 8 o’clock."
+        ],
+        [
+          "passport",
+          "noun",
+          2,
+          "a small book you need to go to another country",
+          "pasport",
+          "Don’t forget your passport!"
+        ],
+        [
+          "luggage",
+          "noun",
+          3,
+          "the bags you take on a trip",
+          "yuk, bagaj",
+          "My luggage is very heavy."
+        ],
+        [
+          "abroad",
+          "adverb",
+          3,
+          "in or to another country",
+          "chet elda / chet elga",
+          "She wants to study abroad."
+        ]
+      ]
+    },
+    {
+      "name": "Nature and weather",
+      "words": [
+        [
+          "sun",
+          "noun",
+          1,
+          "the big hot star in the sky",
+          "quyosh",
+          "The sun is shining."
+        ],
+        [
+          "cold",
+          "adjective",
+          1,
+          "not warm; low temperature",
+          "sovuq",
+          "It’s cold in winter."
+        ],
+        [
+          "cloudy",
+          "adjective",
+          2,
+          "with a lot of clouds in the sky",
+          "bulutli",
+          "It’s cloudy today."
+        ],
+        [
+          "forest",
+          "noun",
+          2,
+          "a big place with a lot of trees",
+          "o’rmon",
+          "We walked in the forest."
+        ],
+        [
+          "protect",
+          "verb",
+          3,
+          "to keep someone or something safe",
+          "himoya qilmoq",
+          "We must protect nature."
+        ],
+        [
+          "pollution",
+          "noun",
+          3,
+          "dirty air, water or land",
+          "ifloslanish",
+          "Cars make pollution."
+        ]
+      ]
+    },
+    {
+      "name": "Feelings and people",
+      "words": [
+        [
+          "happy",
+          "adjective",
+          1,
+          "feeling good",
+          "xursand",
+          "I’m happy today!"
+        ],
+        [
+          "angry",
+          "adjective",
+          1,
+          "feeling very bad because of someone; you want to shout",
+          "jahli chiqqan",
+          "Why are you angry?"
+        ],
+        [
+          "friendly",
+          "adjective",
+          2,
+          "kind and nice to people",
+          "do’stona, mehribon",
+          "Our teacher is friendly."
+        ],
+        [
+          "quietly",
+          "adverb",
+          2,
+          "with very little noise",
+          "jimgina",
+          "Please speak quietly."
+        ],
+        [
+          "nervous",
+          "adjective",
+          3,
+          "a little afraid before something",
+          "hayajonli, xavotirli",
+          "I’m nervous before exams."
+        ],
+        [
+          "proud",
+          "adjective",
+          3,
+          "happy about something good you or others did",
+          "faxrlanadigan",
+          "My parents are proud of me."
+        ]
+      ]
+    },
+    {
+      "name": "School and study",
+      "words": [
+        [
+          "pencil",
+          "noun",
+          1,
+          "you write or draw with it",
+          "qalam",
+          "Can I have a pencil?"
+        ],
+        [
+          "exam",
+          "noun",
+          2,
+          "a big test",
+          "imtihon",
+          "The exam is on Monday."
+        ],
+        [
+          "remember",
+          "verb",
+          2,
+          "to keep something in your mind",
+          "eslamoq, yodda tutmoq",
+          "I can’t remember his name."
+        ],
+        [
+          "mistake",
+          "noun",
+          2,
+          "something wrong",
+          "xato",
+          "Everyone makes mistakes."
+        ],
+        [
+          "borrow",
+          "verb",
+          3,
+          "to take something and give it back later",
+          "qarzga olmoq",
+          "Can I borrow your pen?"
+        ],
+        [
+          "carefully",
+          "adverb",
+          3,
+          "with care, slowly and well",
+          "ehtiyotkorlik bilan",
+          "Read the question carefully."
+        ]
+      ]
+    },
+    {
+      "name": "Technology",
+      "words": [
+        [
+          "phone",
+          "noun",
+          1,
+          "you call and send messages with it",
+          "telefon",
+          "My phone is in my bag."
+        ],
+        [
+          "screen",
+          "noun",
+          2,
+          "the flat glass part of a phone, TV or computer",
+          "ekran",
+          "My phone screen is broken."
+        ],
+        [
+          "password",
+          "noun",
+          2,
+          "secret letters and numbers to open an account",
+          "parol",
+          "Don’t tell anyone your password."
+        ],
+        [
+          "download",
+          "verb",
+          2,
+          "to take a file or an app from the internet",
+          "yuklab olmoq",
+          "Download the app."
+        ],
+        [
+          "charge",
+          "verb",
+          3,
+          "to put power into a battery",
+          "quvvatlamoq (zaryad qilmoq)",
+          "I have to charge my phone."
+        ],
+        [
+          "delete",
+          "verb",
+          3,
+          "to remove something from a computer or phone",
+          "o’chirmoq",
+          "Delete the old photos."
+        ]
+      ]
+    },
+    {
+      "name": "Sport and free time",
+      "words": [
+        [
+          "ball",
+          "noun",
+          1,
+          "a round thing you play football with",
+          "to’p",
+          "Kick the ball!"
+        ],
+        [
+          "win",
+          "verb",
+          1,
+          "to be first in a game",
+          "yutmoq, g’alaba qilmoq",
+          "We want to win!"
+        ],
+        [
+          "team",
+          "noun",
+          2,
+          "a group of people who play or work together",
+          "jamoa",
+          "Our team has 5 players."
+        ],
+        [
+          "hobby",
+          "noun",
+          2,
+          "something you like doing in your free time",
+          "qiziqish, xobbi",
+          "My hobby is drawing."
+        ],
+        [
+          "practise",
+          "verb",
+          3,
+          "to do something again and again to get better",
+          "mashq qilmoq",
+          "Practise English every day."
+        ],
+        [
+          "competition",
+          "noun",
+          3,
+          "an event where people try to win",
+          "musobaqa",
+          "She won the competition."
+        ]
+      ]
+    },
+    {
+      "name": "Shopping and money",
+      "words": [
+        [
+          "cheap",
+          "adjective",
+          1,
+          "not expensive",
+          "arzon",
+          "Apples are cheap in summer."
+        ],
+        [
+          "expensive",
+          "adjective",
+          1,
+          "it costs a lot of money",
+          "qimmat",
+          "This phone is expensive."
+        ],
+        [
+          "pay",
+          "verb",
+          2,
+          "to give money for something",
+          "to’lamoq",
+          "Can I pay by card?"
+        ],
+        [
+          "save",
+          "verb",
+          2,
+          "to keep money and not spend it",
+          "tejamoq, yig’moq",
+          "I save money for a bike."
+        ],
+        [
+          "receipt",
+          "noun",
+          3,
+          "a paper that shows what you paid",
+          "chek",
+          "Keep the receipt."
+        ],
+        [
+          "discount",
+          "noun",
+          3,
+          "a lower price",
+          "chegirma",
+          "There is a 20% discount today."
+        ]
+      ]
+    },
+    {
+      "name": "Little words (prepositions)",
+      "words": [
+        [
+          "under",
+          "preposition",
+          1,
+          "below something",
+          "ostida",
+          "The cat is under the table."
+        ],
+        [
+          "behind",
+          "preposition",
+          1,
+          "at the back of",
+          "orqasida",
+          "The park is behind the school."
+        ],
+        [
+          "between",
+          "preposition",
+          2,
+          "in the middle of two things",
+          "orasida",
+          "The bank is between the cafe and the shop."
+        ],
+        [
+          "opposite",
+          "preposition",
+          2,
+          "on the other side, facing",
+          "qarshisida",
+          "The bus stop is opposite the bank."
+        ],
+        [
+          "during",
+          "preposition",
+          3,
+          "all the time that something happens",
+          "davomida",
+          "Don’t talk during the exam."
+        ],
+        [
+          "without",
+          "preposition",
+          3,
+          "not with",
+          "…siz",
+          "I drink tea without sugar."
+        ]
+      ]
+    }
+  ],
+  "games": [
+    [
+      "Spelling race (teacher reads the Uzbek)",
+      [
+        "1. oshxona — kitchen",
+        "2. qo’shni — neighbour",
+        "3. mebel — furniture",
+        "4. qulay — comfortable",
+        "5. shifokor — doctor",
+        "6. band — busy",
+        "7. maosh — salary",
+        "8. erta — early",
+        "9. tozalamoq — clean",
+        "10. ishga olmoq — hire"
+      ]
+    ],
+    [
+      "Unscramble race",
+      [
+        "PPYHA — happy",
+        "ROWROB — borrow",
+        "MAXE — exam",
+        "TESMIKA — mistake",
+        "LEYFRIDN — friendly",
+        "VORNUSE — nervous",
+        "CENLIP — pencil",
+        "BERMEMER — remember"
+      ]
+    ],
+    [
+      "Definition race",
+      [
+        "1. discount",
+        "2. neighbour",
+        "3. salary",
+        "4. abroad",
+        "5. pollution",
+        "6. protect",
+        "7. luggage",
+        "8. receipt",
+        "9. borrow",
+        "10. password"
+      ]
+    ],
+    [
+      "Opposites race",
+      [
+        "cheap — expensive",
+        "fast — slow",
+        "happy — sad / angry",
+        "cold — hot / warm",
+        "early — late",
+        "win — lose",
+        "remember — forget",
+        "upstairs — downstairs",
+        "healthy — ill",
+        "behind — in front of",
+        "arrive — leave",
+        "with — without"
+      ]
+    ],
+    [
+      "Warm-up: stand, sit or clap",
+      [
+        "verbs (stand): run, eat, jump, sing",
+        "nouns (sit): ball, teacher, book, car",
+        "adjectives (clap): happy, cold, big, tired"
+      ]
+    ]
+  ]
+}
